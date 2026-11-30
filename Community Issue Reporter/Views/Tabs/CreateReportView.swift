@@ -111,12 +111,11 @@ struct CreateReportView: View {
     /// Open report view with type of matter chosen
     @ViewBuilder
     private func report(matter: MatterToSolve) -> some View {
-        ReportWizardContainer(model: model, onCompletion: { _, _ in
-        })
-        .task {
-            model.clear()
-            model.setMatterToSolve(matter)
-        }
+        ReportWizardContainer(
+            model: model,
+            onCompletion: { _, _ in },
+            matter: matter
+        )
     }
     
     private static let gridColumns: [GridItem] = [
@@ -147,7 +146,7 @@ struct CardView: View {
                     Text(matter.title)
                         .font(.headline)
                         .foregroundStyle(.white)
-                        .fontWeight(.black)
+                        .fontWeight(.heavy)
                         .lineLimit(2)
                         .padding(.themePadding)
                         .multilineTextAlignment(.leading)

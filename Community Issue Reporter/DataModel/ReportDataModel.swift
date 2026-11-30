@@ -25,13 +25,10 @@ final class ReportDataModel {
     var titlePlaceholder: String = "e.g. Street Repair"
     var descriptionPlaceholder: String = "e.g. Street is blocked"
     var isLoadingAddress: Bool = false
+    /// Inputs of the "Facts" step, only used when the matter is a contravention.
+    var contraventionForm = ContraventionForm()
     private init() {
-        self.reportSession = .init(
-            reportContainer: "", 
-            createdAt: Date(),
-            shareIndexHash: "",
-            reportCreationOn: ""
-        )
+        self.reportSession = Self.emptySession()
     
         
         let appState = AuthViewModel()
@@ -138,6 +135,23 @@ final class ReportDataModel {
     func prepareForModification(_ report: Report) {
         self.report = report
         self.report.reportState = .modifying
+        
+        if let contravention = report.contravention {
+            contraventionForm.load(from: contravention)
+        } else {
+            contraventionForm.reset()
+        }
+    }
+    
+    /// Whether the report needs the extra "Facts" step.
+    var isContravention: Bool {
+        report.issueType == .contraventions
+    }
+    
+    /// Copies the "Facts" step into the report before sending it. Other matters
+    /// never carry a contravention.
+    func applyContravention() {
+        report.contravention = isContravention ? contraventionForm.build(using: locator) : nil
     }
     
     /// Maps out PhotoUploadTracker to PreviewAttachmentRequest to add those attachments into report attachment
@@ -212,6 +226,10 @@ final class ReportDataModel {
         self.uploadTrackers.removeAll()
         self.isAddressValid = false
         self.isDifferentLocation = false
+        /// Drop the previous report's session (container + share hash) so it can never
+        /// leak into the next report: a new one must come from /reports/start.
+        self.reportSession = Self.emptySession()
+        self.contraventionForm.reset()
         self.report = Report(
             coordinate: .init(lat, lng),
             address: "",
@@ -225,6 +243,37 @@ final class ReportDataModel {
             createdAt: Date(),
             updatedAt: Date(),
             reportState: .new,
+        )
+    }
+    
+    /// Whether a report session (from /reports/start) is available for the current report.
+    var hasActiveSession: Bool {
+        !reportSession.reportContainer.isEmpty
+    }
+    
+    /// Copies the session's container into the report and its attachments, so the create
+    /// request always carries the same container used to upload the pictures.
+    func syncReportContainer() {
+        let container = reportSession.reportContainer
+        report.reportContainer = container
+        report.attachments = report.attachments.map { attachment in
+            PreviewAttachmentRequest(
+                attachmentId: attachment.attachmentId,
+                fileName: attachment.fileName,
+                type: attachment.type,
+                key: attachment.key,
+                notes: attachment.notes,
+                reportContainer: container
+            )
+        }
+    }
+    
+    private static func emptySession() -> ReportSessionResponse {
+        .init(
+            reportContainer: "",
+            createdAt: Date(),
+            shareIndexHash: "",
+            reportCreationOn: ""
         )
     }
     

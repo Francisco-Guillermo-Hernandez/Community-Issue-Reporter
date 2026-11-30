@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum IssueStatus: String, CaseIterable, Identifiable {
+enum IssueStatus: String, CaseIterable, Identifiable, Codable {
     case reported = "exclamationmark.bubble"
     case confirmed = "checkmark.square"
     case inProgress = "arrow.trianglehead.2.clockwise.rotate.90"

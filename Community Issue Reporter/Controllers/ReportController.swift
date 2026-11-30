@@ -21,9 +21,14 @@ class ReportController {
     var shareableLink: String = ""
     var doneTrigger: Bool = false
     var currentStep: ReportStep = .location
+    /// Steps of the current report (the "Facts" step only for contraventions).
+    var steps: [ReportStep] = ReportStep.flow(for: .all)
+    /// True when /reports/start failed; the wizard offers to retry or leave.
+    var presentSessionError: Bool = false
     var groupingResult: CustomizedResponse<[ReportAttachmentGrouping]>? = nil
     
     func startRePorting(_ model: ReportDataModel) async {
+        presentSessionError = false
         do {
             if model.report.reportState == .modifying {
                 
@@ -51,8 +56,16 @@ class ReportController {
             }
             
         } catch {
+            /// The view went away (e.g. the user navigated back): nothing to report.
+            if Task.isCancelled { return }
+            
             print("startReporting: ")
             print(error)
+            Crashlytics.crashlytics().record(error: error)
+            
+            /// Without a session the report can't be created, so don't let the
+            /// wizard continue silently with stale or empty data.
+            presentSessionError = true
         }
     }
     
@@ -62,6 +75,14 @@ class ReportController {
     }
     
     func createReport(using model: ReportDataModel) async throws {
+        guard model.hasActiveSession else {
+            throw ReportError.noReportSession
+        }
+        
+        /// Single source of truth: the container used for uploads and headers.
+        model.syncReportContainer()
+        model.applyContravention()
+        
         let result = try await ReportRepository.shared.create(using: model)
         model.report.id = result
         self.reportId = result
@@ -102,6 +123,8 @@ class ReportController {
             
             shareableLink = url
             
+            model.applyContravention()
+            
             print("modified:")
             dump(attachments)
             
@@ -134,6 +157,11 @@ class ReportController {
             } else {
                 
                 do {
+                    /// Never send a report (or group its attachments) without its own session.
+                    guard model.hasActiveSession else {
+                        throw ReportError.noReportSession
+                    }
+                    
                     try await withThrowingTaskGroup(of: Void.self) { group in
                         
                         group.addTask {
@@ -195,15 +223,32 @@ class ReportController {
     }
 
         
+    func configureSteps(for issueType: IssueTypes) {
+        steps = ReportStep.flow(for: issueType)
+        if !steps.contains(currentStep) {
+            currentStep = steps.first ?? .location
+        }
+    }
+    
+    /// Last step with inputs: its button submits the report.
+    var lastInputStep: ReportStep {
+        steps.last(where: { $0 != .confirmation }) ?? .details
+    }
+    
+    /// 1-based position of the current step in the active flow.
+    var currentStepNumber: Int {
+        (steps.firstIndex(of: currentStep) ?? 0) + 1
+    }
+    
     func goNext() {
-        if let next = ReportStep(rawValue: currentStep.rawValue + 1) {
-            currentStep = next
+        if let index = steps.firstIndex(of: currentStep), index + 1 < steps.count {
+            currentStep = steps[index + 1]
         }
     }
     
     func goBack() {
-        if let prev = ReportStep(rawValue: currentStep.rawValue - 1) {
-            currentStep = prev
+        if let index = steps.firstIndex(of: currentStep), index > 0 {
+            currentStep = steps[index - 1]
         }
     }
     
@@ -212,12 +257,12 @@ class ReportController {
     }
     
     var buttonMessage: String {
-        currentStep == .details ? String(localized: "Submit") : String(localized: "Next")
+        currentStep == lastInputStep ? String(localized: "Submit") : String(localized: "Next")
     }
     
     func submit(_ model: ReportDataModel, _ uploadTrackers: [PhotoUploadTracker]) -> Void {
          
-        if currentStep == .details {
+        if currentStep == lastInputStep {
            
             submitReport(model, attachments: uploadTrackers) {
                 self.goNext()

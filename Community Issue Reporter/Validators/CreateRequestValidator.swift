@@ -121,3 +121,127 @@ let blockReasonValidator: [Validator] = [
         fn: { $0.count >= blockReasonMinCharacters }
     )
 ]
+
+// MARK: - Contraventions
+
+/// Facts of a contravention (coexistence issue between neighbors)
+let factsMinCharacters: Int = 20
+let factsMaxCharacters: Int = 1000
+let factsValidator: [Validator] = [
+    Validator(
+        name: "Isn't empty",
+        message: String(localized: "Please describe what happened"),
+        fn: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    ),
+    Validator(
+        name: "Isn't too long",
+        message: String(localized: "The facts can't be longer than \(factsMaxCharacters) characters"),
+        fn: { $0.count <= factsMaxCharacters }
+    ),
+    Validator(
+        name: "Isn't too short",
+        message: String(localized: "Please give more details, at least \(factsMinCharacters) characters"),
+        fn: { $0.trimmingCharacters(in: .whitespacesAndNewlines).count >= factsMinCharacters }
+    )
+]
+
+/// Free text allowed in the facts (letters, numbers and common punctuation)
+let factsRegex = "[\\p{L}\\p{N}\\s,.;:¿?¡!()\"'#/%$-]"
+
+/// Optional notes when the issue happens repeatedly
+let recurrenceNotesMaxCharacters: Int = 200
+let recurrenceNotesValidator: [Validator] = [
+    Validator(
+        name: "Isn't too long",
+        message: String(localized: "The notes can't be longer than \(recurrenceNotesMaxCharacters) characters"),
+        fn: { $0.count <= recurrenceNotesMaxCharacters }
+    )
+]
+
+/// First and last names of the people involved
+let personNameMinCharacters: Int = 2
+let personNameMaxCharacters: Int = 60
+let personNameValidator: [Validator] = [
+    Validator(
+        name: "Isn't empty",
+        message: String(localized: "This name can't be empty"),
+        fn: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    ),
+    Validator(
+        name: "Isn't too long",
+        message: String(localized: "This name can't be longer than \(personNameMaxCharacters) characters"),
+        fn: { $0.count <= personNameMaxCharacters }
+    ),
+    Validator(
+        name: "Isn't too short",
+        message: String(localized: "This name can't be shorter than \(personNameMinCharacters) characters"),
+        fn: { $0.trimmingCharacters(in: .whitespacesAndNewlines).count >= personNameMinCharacters }
+    )
+]
+
+let personNameRegex = "[\\p{L}\\s.'-]"
+
+/// Name of a business (store, bar, workshop...)
+let businessNameMaxCharacters: Int = 100
+let businessNameValidator: [Validator] = [
+    Validator(
+        name: "Isn't empty",
+        message: String(localized: "The business name can't be empty"),
+        fn: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    ),
+    Validator(
+        name: "Isn't too long",
+        message: String(localized: "The business name can't be longer than \(businessNameMaxCharacters) characters"),
+        fn: { $0.count <= businessNameMaxCharacters }
+    )
+]
+
+let businessNameRegex = "[\\p{L}\\p{N}\\s.,&'-]"
+
+/// Salvadoran phone numbers: 8 digits starting with 2 (landline), 6 or 7 (mobile)
+let phoneValidator: [Validator] = [
+    Validator(
+        name: "Validate phone",
+        message: String(localized: "Use an 8-digit phone number, e.g. 7000-0000"),
+        fn: { $0.range(of: "^[267]\\d{3}-?\\d{4}$", options: .regularExpression) != nil }
+    )
+]
+
+let phoneRegex = "[0-9-]"
+
+/// Characters accepted while typing an email
+let emailCharactersRegex = "[A-Za-z0-9._%+@-]"
+
+/// Validators for the number of an identity document of the given type
+func documentNumberValidator(for type: DocumentType) -> [Validator] {
+    [
+        Validator(
+            name: "Isn't empty",
+            message: String(localized: "The document number can't be empty"),
+            fn: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        ),
+        Validator(
+            name: "Is a valid document",
+            message: type == .dui
+                ? String(localized: "This DUI isn't valid, check the number and the digit after the hyphen")
+                : String(localized: "This document number isn't valid"),
+            fn: { type.isValid($0) }
+        )
+    ]
+}
+
+/// Makes a list of validators accept an empty value (for optional fields)
+func optionalValidators(_ validators: [Validator]) -> [Validator] {
+    validators.map { validator in
+        Validator(
+            name: validator.name,
+            message: validator.message,
+            fn: { $0.isEmpty || validator.fn($0) }
+        )
+    }
+}
+
+/// Runs the validators outside of a TextInput (e.g. to enable a wizard step)
+func passes(_ validators: [Validator], _ value: String) -> Bool {
+    validators.allSatisfy { $0.fn(value) }
+}

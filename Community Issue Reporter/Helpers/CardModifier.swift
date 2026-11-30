@@ -16,12 +16,12 @@ struct CardModifier: ViewModifier {
                 ZStack {
                     
                     RoundedRectangle(cornerRadius: .themeRadius * 1.4, style: .continuous)
-                        .fill(.clear)
+                        .fill(.black.opacity(0.2))
                     
                     GeometryReader { geo in
                         RadialGradient(
                             gradient: Gradient(colors: [
-                                color.mix(with: .black, by: 0.4).opacity(0.96),
+                                color.mix(with: .black, by: 0.5).opacity(0.96),
                                 color.opacity(0)
                             ]),
                             center: .bottomLeading,

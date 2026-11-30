@@ -52,6 +52,7 @@ final class Report: Identifiable, Codable, Hashable {
     var reportContainer: String?
     var shareUrl: String?
     var observations: String?
+    var contravention: Contravention?
     init(
             id: String? = nil,
             coordinate: Coordinate,
@@ -75,7 +76,8 @@ final class Report: Identifiable, Codable, Hashable {
             cityId: String? = nil,
             reportContainer: String? = nil,
             shareUrl: String? = nil,
-            observations: String? = nil
+            observations: String? = nil,
+            contravention: Contravention? = nil
         ) {
             self.id = id
             self.coordinate = coordinate
@@ -100,6 +102,7 @@ final class Report: Identifiable, Codable, Hashable {
             self.reportContainer = reportContainer
             self.shareUrl = shareUrl
             self.observations = observations
+            self.contravention = contravention
         }
 
     func update(from other: Report) {
@@ -125,6 +128,7 @@ final class Report: Identifiable, Codable, Hashable {
         self.reportContainer = other.reportContainer
         self.shareUrl = other.shareUrl
         self.observations = other.observations
+        self.contravention = other.contravention
     }
 }
 
@@ -154,6 +158,7 @@ struct ReportDAO: Identifiable, Codable {
     var reportContainer: String?
     var shareUrl: String?
     var observations: String?
+    var contravention: Contravention?
     
     init(_ report: Report) {
         self.id = report.id
@@ -179,6 +184,7 @@ struct ReportDAO: Identifiable, Codable {
         self.reportContainer = report.reportContainer
         self.shareUrl = report.shareUrl
         self.observations = report.observations
+        self.contravention = report.contravention
     }
     
     func toModel() -> Report {
@@ -206,6 +212,7 @@ struct ReportDAO: Identifiable, Codable {
             reportContainer: self.reportContainer,
             shareUrl: self.shareUrl,
             observations: self.observations,
+            contravention: self.contravention,
         )
     }
 }

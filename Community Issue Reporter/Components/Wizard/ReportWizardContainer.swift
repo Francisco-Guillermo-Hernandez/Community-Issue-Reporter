@@ -20,17 +20,22 @@ struct ReportWizardContainer: View {
     var showCancelButton: Bool = false
     var onCompletion: (String, AlertType) -> Void
     var reportToModify: Report? = nil
+    /// Matter chosen for a new report. The wizard resets the model with it before
+    /// requesting a session, so both happen in a guaranteed order.
+    var matter: MatterToSolve? = nil
     
     init(
         model: ReportDataModel,
         onCompletion: @escaping (String, AlertType) -> Void,
         showCancelButton: Bool = false,
-        reportToModify: Report? = nil
+        reportToModify: Report? = nil,
+        matter: MatterToSolve? = nil
     ) {
         self.model = model
         self.onCompletion = onCompletion
         self.showCancelButton = showCancelButton
         self.reportToModify = reportToModify
+        self.matter = matter
         self.controller = ReportController()
     }
     
@@ -60,7 +65,7 @@ struct ReportWizardContainer: View {
                 ScrollViewReader { proxy in
                     ScrollView(showsIndicators: false) {
                         VStack(alignment: .leading, spacing: 20) {
-                            ForEach(ReportStep.allCases, id: \.self) { step in
+                            ForEach(controller.steps, id: \.self) { step in
                                 StepCardView(
                                     step: step,
                                     currentStep: controller.currentStep,
@@ -73,8 +78,12 @@ struct ReportWizardContainer: View {
                                             LocationStepView(model)
                                         case .media:
                                             MediaStepView(model, $model.uploadTrackers)
+                                        case .facts:
+                                            FactsView(model, $focusedField)
                                         case .details:
                                             DetailsView(model, $focusedField)
+                                        case .facts:
+                                            FactsView(model, $focusedField)
                                         case .confirmation:
                                             ConfirmationView(
                                                 id: $controller.reportId,
@@ -150,7 +159,7 @@ struct ReportWizardContainer: View {
                 )
         }
         .navigationTitle(controller.getNavigationTitle(model.report.reportState))
-        .navigationSubtitle(String(localized: "Step \(controller.currentStep.rawValue) of 4"))
+        .navigationSubtitle(String(localized: "Step \(controller.currentStepNumber) of \(controller.steps.count)"))
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: controller.currentStep) { oldValue, newValue in
             return newValue > oldValue
@@ -163,7 +172,16 @@ struct ReportWizardContainer: View {
                 if let matter = mattersToResolve.first(where: { $0.id == reportToModify.matterToSolveId }) {
                     model.setMatterToSolve(matter)
                 }
+            } else if let matter {
+                /// Reset leftovers from a previous report *before* asking for a new
+                /// session. Doing it here (not in a separate .task) avoids clear()
+                /// wiping the container that startRePorting just set.
+                model.clear()
+                model.setMatterToSolve(matter)
             }
+            
+            /// The flow depends on the matter: contraventions add the "Facts" step.
+            controller.configureSteps(for: model.report.issueType)
             
             await self.controller.startRePorting(model)
             
@@ -176,6 +194,16 @@ struct ReportWizardContainer: View {
         } message: {
             Text(controller.alertMessage)
         }
+        .alert(String(localized: "We couldn't start your report"), isPresented: $controller.presentSessionError) {
+            Button(String(localized: "Retry")) {
+                Task { await controller.startRePorting(model) }
+            }
+            Button(String(localized: "Cancel"), role: .cancel) {
+                dismiss()
+            }
+        } message: {
+            Text(String(localized: "Check your connection and try again."))
+        }
     }
     
     // MARK: - Subviews
@@ -184,12 +212,12 @@ struct ReportWizardContainer: View {
         VStack(spacing: .themeSpacing * 3) {
             
             HStack {
-                Text(String(localized: "Step \(controller.currentStep.rawValue) of 4"))
+                Text(String(localized: "Step \(controller.currentStepNumber) of \(controller.steps.count)"))
                     .font(.headline)
                     .foregroundColor(Color.theme.foreground)
             }
             
-            ProgressView(value: Double(controller.currentStep.rawValue), total: 4)
+            ProgressView(value: Double(controller.currentStepNumber), total: Double(controller.steps.count))
                 .shimmering()
                 .tint(controller.currentStep.color)
                 .background(Color.theme.inputBorder)
@@ -244,7 +272,12 @@ struct ReportWizardContainer: View {
     }
     
     var isLocationStepReadyToContinue: Bool {
-        model.isDifferentLocation && !model.locator.cityId.isEmpty
+        model.isDifferentLocation && !model.locator.cityId.isEmpty && isSessionReady
+    }
+    
+    /// New reports need a session from /reports/start before uploading pictures.
+    var isSessionReady: Bool {
+        model.report.reportState == .modifying || model.hasActiveSession
     }
  
     var isReadyToContinue: Bool {
@@ -259,7 +292,9 @@ struct ReportWizardContainer: View {
         switch controller.currentStep {
             case .location: return !isLocationStepReadyToContinue
             case .details: return !areDetailsValid
+            case .facts: return !model.contraventionForm.isValid
             case .media: return !isReadyToContinue
+            case .facts: return true
             case .confirmation: return false
         }
     }

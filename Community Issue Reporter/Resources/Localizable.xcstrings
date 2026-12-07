@@ -535,7 +535,26 @@
       }
     },
     "%@ (optional)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (optional)"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (opcional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ (opcional)"
+          }
+        }
+      }
     },
     "%@ of %lld signatures" : {
       "localizations" : {
@@ -960,7 +979,26 @@
       }
     },
     "Add a phone number or an email so the municipality can contact you." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a phone number or an email so the municipality can contact you."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega un teléfono o un correo electrónico para que la municipalidad pueda contactarte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adicione um telefone ou um e-mail para que o município possa entrar em contato com você."
+          }
+        }
+      }
     },
     "Add a photo" : {
       "extractionState" : "stale",
@@ -1518,7 +1556,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estas seguro que quieres apelar para remove este reporte?"
+            "value" : "¿Estás seguro de que quieres apelar la eliminación de este reporte?"
           }
         },
         "pt-BR" : {
@@ -1540,7 +1578,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estas seguro que quieres desbloquear a este usuario?"
+            "value" : "¿Estás seguro de que quieres bloquear a este usuario?"
           }
         },
         "pt-BR" : {
@@ -1564,7 +1602,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estas seguro de borrarlo? "
+            "value" : "¿Estás seguro de que quieres borrarlo? Esta acción no se puede deshacer."
           }
         },
         "pt-BR" : {
@@ -1586,7 +1624,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estas seguro que quieres borrar tu cuenta de forma permanente? Esta acción no se puede deshacer."
+            "value" : "¿Estás seguro de que quieres borrar tu cuenta de forma permanente? Esta acción no se puede deshacer."
           }
         },
         "pt-BR" : {
@@ -1608,7 +1646,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estas seguro que quieres remover este reporte de moderación?"
+            "value" : "¿Estás seguro de que quieres eliminar este reporte de moderación?"
           }
         },
         "pt-BR" : {
@@ -1873,6 +1911,28 @@
         }
       }
     },
+    "Back" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Voltar"
+          }
+        }
+      }
+    },
     "Block" : {
       "localizations" : {
         "en" : {
@@ -2090,10 +2150,48 @@
       }
     },
     "Business" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negocio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Estabelecimento"
+          }
+        }
+      }
     },
     "Business name" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business name"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre del negocio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nome do estabelecimento"
+          }
+        }
+      }
     },
     "By %@" : {
       "comment" : "A sublabel under the milestone header that shows who reported the issue.",
@@ -2378,6 +2476,18 @@
     },
     "Check your connection and try again." : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your connection and try again."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa tu conexión e intenta de nuevo."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2578,10 +2688,22 @@
     },
     "Coexistence" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coexistence"
+          }
+        },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Convivencia entre vecinos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Convivência entre vizinhos"
           }
         }
       }
@@ -2983,7 +3105,26 @@
       }
     },
     "Contraventions" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraventions"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contravenciones"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Contravenções"
+          }
+        }
+      }
     },
     "Coordinates" : {
       "extractionState" : "stale",
@@ -3437,7 +3578,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cúando se creó?:"
+            "value" : "Creado el:"
           }
         },
         "pt-BR" : {
@@ -3519,7 +3660,26 @@
       }
     },
     "Date and time" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date and time"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha y hora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Data e hora"
+          }
+        }
+      }
     },
     "Delete" : {
       "comment" : "A button label that says \"Delete\".",
@@ -3675,6 +3835,12 @@
     },
     "Desarrollo urbano" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urban development"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3684,7 +3850,27 @@
       }
     },
     "Describe what happened" : {
-      "comment" : "FactsView: description of the facts"
+      "comment" : "FactsView: description of the facts",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Describe what happened"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Describe lo que pasó"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Descreva o que aconteceu"
+          }
+        }
+      }
     },
     "Describe your petition" : {
       "localizations" : {
@@ -3867,6 +4053,12 @@
     },
     "DNI" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNI"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3886,7 +4078,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tienes una subscripción?"
+            "value" : "¿Tienes una suscripción?"
           }
         },
         "pt-BR" : {
@@ -3908,7 +4100,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quieres apelar?"
+            "value" : "¿Quieres apelar?"
           }
         },
         "pt-BR" : {
@@ -3930,7 +4122,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quieres borrar esta ímagen?"
+            "value" : "¿Quieres borrar esta imagen?"
           }
         },
         "pt-BR" : {
@@ -3967,7 +4159,26 @@
       }
     },
     "Document number" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document number"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Número de documento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Número do documento"
+          }
+        }
+      }
     },
     "Document Preview" : {
       "localizations" : {
@@ -3992,10 +4203,35 @@
       }
     },
     "Document type" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document type"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de documento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tipo de documento"
+          }
+        }
+      }
     },
     "Documento nacional de identificación" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "National identity document"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4006,6 +4242,12 @@
     },
     "Documento único de identidad" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unique identity document"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4062,6 +4304,12 @@
     },
     "DUI" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUI"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4093,13 +4341,70 @@
       }
     },
     "e.g. Bar La Esquina" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Bar La Esquina"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. Bar La Esquina"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ex.: Bar La Esquina"
+          }
+        }
+      }
     },
     "e.g. Every night the neighbor plays loud music until 2 a.m." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Every night the neighbor plays loud music until 2 a.m."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. Todas las noches el vecino pone música a alto volumen hasta las 2 a. m."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ex.: Todas as noites o vizinho toca música alta até as 2h."
+          }
+        }
+      }
     },
     "e.g. Every weekend" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Every weekend"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. Todos los fines de semana"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ex.: Todo fim de semana"
+          }
+        }
+      }
     },
     "Edit your avatar" : {
       "comment" : "The title of the view.",
@@ -4149,6 +4454,18 @@
     },
     "Education" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Education"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Educación"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4182,7 +4499,26 @@
       }
     },
     "Email (optional)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email (optional)"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correo electrónico (opcional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "E-mail (opcional)"
+          }
+        }
+      }
     },
     "Email notifications" : {
       "localizations" : {
@@ -4278,6 +4614,18 @@
     },
     "Environment" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Environment"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medio ambiente"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4294,6 +4642,12 @@
             "value" : "Oops! Error"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4305,6 +4659,12 @@
     "Error: %@" : {
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error: %@"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Error: %@"
@@ -4438,7 +4798,26 @@
       }
     },
     "Explain in great detail" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explain in great detail"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explica con el mayor detalle posible"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Explique com o máximo de detalhes"
+          }
+        }
+      }
     },
     "Explicit Content" : {
       "localizations" : {
@@ -4463,7 +4842,26 @@
       }
     },
     "Facts" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facts"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hechos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fatos"
+          }
+        }
+      }
     },
     "Failed" : {
       "comment" : "Description of a photo upload phase when the upload failed.",
@@ -4561,6 +4959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Failed to save configuration after %lld attempts."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar la configuración después de %lld intentos."
           }
         },
         "pt-BR" : {
@@ -4708,7 +5112,26 @@
       }
     },
     "First name" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First name"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nome"
+          }
+        }
+      }
     },
     "Fixed" : {
       "localizations" : {
@@ -4987,6 +5410,12 @@
     },
     "Health and Sanitation" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health and Sanitation"
+          }
+        },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5085,6 +5514,29 @@
         }
       }
     },
+    "Hide keyboard" : {
+      "comment" : "Report wizard: button above the keyboard that closes it",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide keyboard"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar teclado"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ocultar teclado"
+          }
+        }
+      }
+    },
     "High" : {
       "comment" : "A label for a high severity rating.",
       "isCommentAutoGenerated" : true,
@@ -5110,7 +5562,26 @@
       }
     },
     "How often? (optional)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How often? (optional)"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Con qué frecuencia? (opcional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Com que frequência? (opcional)"
+          }
+        }
+      }
     },
     "Human Review" : {
       "localizations" : {
@@ -5225,7 +5696,26 @@
       }
     },
     "I don't know who it is" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I don't know who it is"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sé quién es"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Não sei quem é"
+          }
+        }
+      }
     },
     "I have read and accept the documents" : {
       "localizations" : {
@@ -5846,6 +6336,12 @@
             "value" : "Issue type: %@"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de problema: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -5928,10 +6424,48 @@
       }
     },
     "Issues with neighbors" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Issues with neighbors"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problemas con los vecinos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Problemas com os vizinhos"
+          }
+        }
+      }
     },
     "It happens repeatedly" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It happens repeatedly"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocurre repetidamente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Acontece repetidamente"
+          }
+        }
+      }
     },
     "It looks like that your network is experiencing some delays, please try again." : {
       "localizations" : {
@@ -5956,7 +6490,26 @@
       }
     },
     "It's a" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's a"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se trata de"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trata-se de"
+          }
+        }
+      }
     },
     "It's important to know where you are from in order to show and report issues to the right people " : {
       "comment" : "A footer description under the \"Where I from?\" section of the settings view, emphasizing the importance of knowing one's geographical location.",
@@ -5979,6 +6532,29 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "É importante saber de onde você é para mostrar e relatar os problemas às pessoas certas."
+          }
+        }
+      }
+    },
+    "Keep editing" : {
+      "comment" : "Report wizard: stay in the report",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep editing"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir editando"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Continuar editando"
           }
         }
       }
@@ -6072,10 +6648,48 @@
       }
     },
     "Last name" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last name"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apellido"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sobrenome"
+          }
+        }
+      }
     },
     "Last name (optional)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last name (optional)"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apellido (opcional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sobrenome (opcional)"
+          }
+        }
+      }
     },
     "Last update:" : {
       "localizations" : {
@@ -6182,6 +6796,52 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Latitude: 99"
+          }
+        }
+      }
+    },
+    "Leave" : {
+      "comment" : "Report wizard: discard the report and leave",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sair"
+          }
+        }
+      }
+    },
+    "Leave this report?" : {
+      "comment" : "Report wizard: title of the alert shown when leaving with unsaved data",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave this report?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Salir de este reporte?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sair deste relato?"
           }
         }
       }
@@ -6665,6 +7325,12 @@
             "value" : "Missing street sign, damaged, or request to place one"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Señal de tránsito faltante o dañada, o solicitud para colocar una"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -7115,7 +7781,26 @@
       }
     },
     "name@email.com" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name@email.com"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nombre@correo.com"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "nome@email.com"
+          }
+        }
+      }
     },
     "Nearby Petitions" : {
       "comment" : "A label displayed above the list of nearby petitions.",
@@ -7899,6 +8584,12 @@
             "value" : "Ok"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -7910,6 +8601,12 @@
     "OK" : {
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -8216,7 +8913,26 @@
       }
     },
     "Person" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persona"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pessoa"
+          }
+        }
+      }
     },
     "Personalize your profile" : {
       "comment" : "The title of the screen that allows the user to personalize their profile.",
@@ -8359,7 +9075,26 @@
       }
     },
     "Phone (optional)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone (optional)"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teléfono (opcional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Telefone (opcional)"
+          }
+        }
+      }
     },
     "Photo" : {
       "localizations" : {
@@ -8476,7 +9211,26 @@
       }
     },
     "Please describe what happened" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please describe what happened"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor describe lo que pasó"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Por favor, descreva o que aconteceu"
+          }
+        }
+      }
     },
     "Please enable location permissions in settings." : {
       "localizations" : {
@@ -8571,7 +9325,26 @@
       }
     },
     "Please give more details, at least %lld characters" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please give more details, at least %lld characters"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor da más detalles, al menos %lld caracteres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Por favor, dê mais detalhes, pelo menos %lld caracteres"
+          }
+        }
+      }
     },
     "Please pan the map to select where the issue is. " : {
       "localizations" : {
@@ -8981,6 +9754,12 @@
     },
     "Public Service" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public Service"
+          }
+        },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9359,7 +10138,26 @@
       }
     },
     "Report anonymously" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report anonymously"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reportar de forma anónima"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Relatar anonimamente"
+          }
+        }
+      }
     },
     "Report confirmed by %@" : {
       "localizations" : {
@@ -10208,6 +11006,12 @@
     },
     "Security" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Security"
+          }
+        },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10564,6 +11368,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Set your Memoji"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura tu Memoji"
           }
         },
         "pt-BR" : {
@@ -11299,7 +12109,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paso %1$lldde %2$lld"
+            "value" : "Paso %1$lld de %2$lld"
           }
         },
         "pt-BR" : {
@@ -11494,6 +12304,12 @@
             "value" : "Tap below to open the keyboard and select a Memoji sticker."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca abajo para abrir el teclado y elegir un sticker de Memoji."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -11662,10 +12478,48 @@
       }
     },
     "The business name can't be empty" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The business name can't be empty"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nombre del negocio no puede estar vacío"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O nome do estabelecimento não pode ficar vazio"
+          }
+        }
+      }
     },
     "The business name can't be longer than %lld characters" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The business name can't be longer than %lld characters"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nombre del negocio no puede tener más de %lld caracteres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O nome do estabelecimento não pode ter mais de %lld caracteres"
+          }
+        }
+      }
     },
     "The description can't be empty" : {
       "localizations" : {
@@ -11734,10 +12588,71 @@
       }
     },
     "The document number can't be empty" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The document number can't be empty"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El número de documento no puede estar vacío"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O número do documento não pode ficar vazio"
+          }
+        }
+      }
     },
     "The facts can't be longer than %lld characters" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The facts can't be longer than %lld characters"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los hechos no pueden tener más de %lld caracteres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Os fatos não podem ter mais de %lld caracteres"
+          }
+        }
+      }
+    },
+    "The information you entered will be lost." : {
+      "comment" : "Report wizard: message of the alert shown when leaving with unsaved data",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The information you entered will be lost."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se perderá la información ingresada."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "As informações inseridas serão perdidas."
+          }
+        }
+      }
     },
     "The minimum amount of signatures depends of the category." : {
       "localizations" : {
@@ -11786,7 +12701,26 @@
       }
     },
     "The notes can't be longer than %lld characters" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The notes can't be longer than %lld characters"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notas no pueden tener más de %lld caracteres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "As notas não podem ter mais de %lld caracteres"
+          }
+        }
+      }
     },
     "The reason can't be empty" : {
       "localizations" : {
@@ -12011,22 +12945,136 @@
       }
     },
     "This document number isn't valid" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This document number isn't valid"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este número de documento no es válido"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este número de documento não é válido"
+          }
+        }
+      }
     },
     "This DUI isn't valid, check the number and the digit after the hyphen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This DUI isn't valid, check the number and the digit after the hyphen"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este DUI no es válido, revisa el número y el dígito después del guion"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este DUI não é válido, verifique o número e o dígito após o hífen"
+          }
+        }
+      }
     },
     "This information is only shared with you and the municipality, it isn't shown publicly." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This information is only shared with you and the municipality, it isn't shown publicly."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta información solo se comparte contigo y con la municipalidad, no se muestra públicamente."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Estas informações são compartilhadas apenas com você e com o município, não são exibidas publicamente."
+          }
+        }
+      }
     },
     "This name can't be empty" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This name can't be empty"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este nombre no puede estar vacío"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este nome não pode ficar vazio"
+          }
+        }
+      }
     },
     "This name can't be longer than %lld characters" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This name can't be longer than %lld characters"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este nombre no puede tener más de %lld caracteres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este nome não pode ter mais de %lld caracteres"
+          }
+        }
+      }
     },
     "This name can't be shorter than %lld characters" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This name can't be shorter than %lld characters"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este nombre no puede tener menos de %lld caracteres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este nome não pode ter menos de %lld caracteres"
+          }
+        }
+      }
     },
     "This report affects me" : {
       "extractionState" : "stale",
@@ -12486,7 +13534,26 @@
       }
     },
     "Use an 8-digit phone number, e.g. 7000-0000" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use an 8-digit phone number, e.g. 7000-0000"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa un número de teléfono de 8 dígitos, p. ej. 7000-0000"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Use um número de telefone de 8 dígitos, ex.: 7000-0000"
+          }
+        }
+      }
     },
     "Use my current location" : {
       "localizations" : {
@@ -12940,6 +14007,12 @@
     },
     "We couldn't start your report" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't start your report"
+          }
+        },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12956,6 +14029,12 @@
     },
     "We couldn't start your report. Check your connection and try again." : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't start your report. Check your connection and try again."
+          }
+        },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13115,7 +14194,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Que quieres reportar?"
+            "value" : "¿Qué quieres reportar?"
           }
         },
         "pt-BR" : {
@@ -13137,7 +14216,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Que ocurrió?"
+            "value" : "¿Qué ocurrió?"
           }
         },
         "pt-BR" : {
@@ -13149,7 +14228,26 @@
       }
     },
     "When did it happen?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When did it happen?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cuándo ocurrió?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quando aconteceu?"
+          }
+        }
+      }
     },
     "Where did it happen?" : {
       "localizations" : {
@@ -13162,7 +14260,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Donde ocurrió?"
+            "value" : "¿Dónde ocurrió?"
           }
         },
         "pt-BR" : {
@@ -13199,7 +14297,26 @@
       }
     },
     "Who is it about?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who is it about?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿De quién se trata?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "De quem se trata?"
+          }
+        }
+      }
     },
     "Why are you reporting this user?" : {
       "localizations" : {
@@ -13212,7 +14329,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por qué estas reportando a este usuario?"
+            "value" : "¿Por qué estás reportando a este usuario?"
           }
         },
         "pt-BR" : {
@@ -13758,7 +14875,26 @@
       }
     },
     "Your data won't be sent. The municipality may not be able to follow up the case without a way to contact you." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data won't be sent. The municipality may not be able to follow up the case without a way to contact you."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus datos no se enviarán. Es posible que la municipalidad no pueda dar seguimiento al caso sin una forma de contactarte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seus dados não serão enviados. O município pode não conseguir acompanhar o caso sem uma forma de entrar em contato com você."
+          }
+        }
+      }
     },
     "Your email is invalid" : {
       "localizations" : {
@@ -13805,7 +14941,26 @@
       }
     },
     "Your information" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your information"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu información"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Suas informações"
+          }
+        }
+      }
     },
     "Your moderation petition was sent" : {
       "localizations" : {

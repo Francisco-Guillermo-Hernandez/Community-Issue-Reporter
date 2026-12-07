@@ -73,21 +73,44 @@ extension UIDevice {
 
 // MARK: - Extension to re-enable interactive pop gesture when navigation bar is hidden
 private struct EnableInteractivePopGesture: UIViewControllerRepresentable {
+    /// When false the swipe-back gesture is blocked (e.g. a form with unsaved data).
+    var isEnabled: Bool = true
+
     func makeUIViewController(context: Context) -> UIViewController {
-        InteractivePopViewController()
+        let controller = InteractivePopViewController()
+        controller.isPopEnabled = isEnabled
+        return controller
     }
 
-    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
+        (uiViewController as? InteractivePopViewController)?.isPopEnabled = isEnabled
+    }
 
     private class InteractivePopViewController: UIViewController, UIGestureRecognizerDelegate {
+        var isPopEnabled: Bool = true {
+            didSet { applyContentPopGesture() }
+        }
+
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
             navigationController?.interactivePopGestureRecognizer?.delegate = self
             navigationController?.interactivePopGestureRecognizer?.isEnabled = true
+            applyContentPopGesture()
+        }
+
+        override func viewWillDisappear(_ animated: Bool) {
+            super.viewWillDisappear(animated)
+            /// Don't leave the full-screen swipe disabled for other screens.
+            navigationController?.interactiveContentPopGestureRecognizer?.isEnabled = true
+        }
+
+        /// iOS 26 also pops with a swipe from anywhere on the content.
+        private func applyContentPopGesture() {
+            navigationController?.interactiveContentPopGestureRecognizer?.isEnabled = isPopEnabled
         }
 
         func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-            return (navigationController?.viewControllers.count ?? 0) > 1
+            return isPopEnabled && (navigationController?.viewControllers.count ?? 0) > 1
         }
         
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
@@ -97,8 +120,8 @@ private struct EnableInteractivePopGesture: UIViewControllerRepresentable {
 }
 
 extension View {
-    func enableInteractivePopGesture() -> some View {
-        background(EnableInteractivePopGesture())
+    func enableInteractivePopGesture(_ isEnabled: Bool = true) -> some View {
+        background(EnableInteractivePopGesture(isEnabled: isEnabled))
     }
 }
 

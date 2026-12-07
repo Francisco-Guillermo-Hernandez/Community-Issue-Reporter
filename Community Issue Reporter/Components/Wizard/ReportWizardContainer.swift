@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+internal import Combine
 
 
 // MARK: - Main Container
@@ -16,7 +17,11 @@ struct ReportWizardContainer: View {
     @Environment(\.dismiss) private var dismiss
     @State private var controller: ReportController
     @FocusState private var focusedField: WizardElements?
-    
+    /// Asks before leaving the wizard with data that would be lost.
+    @State private var showLeaveConfirmation: Bool = false
+    /// Drives the "hide keyboard" button next to Next/Submit.
+    @State private var isKeyboardVisible: Bool = false
+
     var showCancelButton: Bool = false
     var onCompletion: (String, AlertType) -> Void
     var reportToModify: Report? = nil
@@ -111,6 +116,8 @@ struct ReportWizardContainer: View {
                     }
                     .scrollEdgeEffectStyle(.soft, for: .top)
                     .scrollEdgeEffectStyle(.soft, for: .bottom)
+                    /// Scrolling down the form hides the keyboard
+                    .scrollDismissesKeyboard(.interactively)
                     .onChange(of: controller.currentStep) { _, newValue in
                         if newValue == .confirmation {
                             
@@ -164,9 +171,44 @@ struct ReportWizardContainer: View {
         .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: controller.currentStep) { oldValue, newValue in
             return newValue > oldValue
         }
-        .enableInteractivePopGesture()
+        /// Custom back button so leaving can be confirmed; swipe-back is blocked
+        /// while there is progress to lose (it would skip the confirmation).
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button(action: attemptToLeave) {
+                    Image(systemName: "chevron.left")
+                }
+                .accessibilityLabel(String(localized: "Back"))
+                .accessibilityIdentifier("ReportWizardBackButton")
+            }
+
+        }
+        .enableInteractivePopGesture(!hasProgressToLose)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            isKeyboardVisible = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            isKeyboardVisible = false
+        }
+        .alert(
+            String(localized: "Leave this report?", comment: "Report wizard: title of the alert shown when leaving with unsaved data"),
+            isPresented: $showLeaveConfirmation
+        ) {
+            Button(String(localized: "Leave", comment: "Report wizard: discard the report and leave"), role: .destructive) {
+                model.clear()
+                dismiss()
+            }
+            Button(String(localized: "Keep editing", comment: "Report wizard: stay in the report"), role: .cancel) { }
+        } message: {
+            Text(String(localized: "The information you entered will be lost.", comment: "Report wizard: message of the alert shown when leaving with unsaved data"))
+        }
         .sensoryFeedback(.success, trigger: controller.doneTrigger)
         .task {
+            /// Start every new wizard session from the first step, even when SwiftUI
+            /// reuses this view's state from a previous (already submitted) report.
+            controller.reset()
+
             if let reportToModify {
                 model.prepareForModification(reportToModify)
                 if let matter = mattersToResolve.first(where: { $0.id == reportToModify.matterToSolveId }) {
@@ -227,7 +269,7 @@ struct ReportWizardContainer: View {
     
     @ViewBuilder
     private func wizardFooter() -> some View {
-        HStack {
+        HStack(spacing: 12) {
             if controller.currentStep < .confirmation {
                 
                 ThemedButton(
@@ -243,6 +285,23 @@ struct ReportWizardContainer: View {
                 .disabled(disableButton)
                 .accessibilityIdentifier("Report\(controller.currentStep.rawValue)Button")
                 .accessibilityLabel(controller.buttonMessage)
+
+                /// Lets users close the keyboard (the phone number pad has no
+                /// return key). Lives in the footer, which stays above the keyboard;
+                /// a `.keyboard` toolbar item rendered empty on some steps.
+                if isKeyboardVisible {
+                    Button(action: dismissKeyboard) {
+                        Image(systemName: "keyboard.chevron.compact.down")
+                            .font(.title3)
+                            .foregroundStyle(Color.theme.foreground)
+                            .frame(width: 54, height: 54)
+                    }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: .circle)
+                    .accessibilityLabel(String(localized: "Hide keyboard", comment: "Report wizard: button above the keyboard that closes it"))
+                    .accessibilityIdentifier("ReportWizardHideKeyboardButton")
+                    .transition(.scale.combined(with: .opacity))
+                }
                 
             } else {
                 ThemedButton(
@@ -255,6 +314,7 @@ struct ReportWizardContainer: View {
                
             }
         }
+        .animation(.snappy(duration: 0.25), value: isKeyboardVisible)
     }
   
     
@@ -299,6 +359,30 @@ struct ReportWizardContainer: View {
         }
     }
     
+    /// True when leaving now would discard something the user did.
+    var hasProgressToLose: Bool {
+        /// Already submitted: nothing to lose.
+        guard controller.currentStep != .confirmation else { return false }
+        /// Editing an existing report: any step may hold unsaved changes.
+        if model.report.reportState == .modifying { return true }
+        return controller.currentStep != .location || model.isDifferentLocation
+    }
+
+    func dismissKeyboard() {
+        focusedField = nil
+        /// Not every field is bound to `focusedField` (e.g. the parties form),
+        /// so also resign whatever text field is active.
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+
+    func attemptToLeave() {
+        if hasProgressToLose {
+            showLeaveConfirmation = true
+        } else {
+            dismiss()
+        }
+    }
+
     func done() {
         controller.doneTrigger.toggle()
         model.clear()

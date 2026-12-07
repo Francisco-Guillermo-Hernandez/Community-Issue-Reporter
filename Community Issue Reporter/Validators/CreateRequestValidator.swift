@@ -14,7 +14,7 @@ let titleValidator: [Validator] = [
     Validator(
         name: "Isn't empty",
         message: String(localized: "The title can't be empty"),
-        fn: { !$0.isEmpty }
+        fn: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     ),
     Validator(
         name: "Isn't too long",
@@ -24,7 +24,8 @@ let titleValidator: [Validator] = [
     Validator(
         name: "Isn't too short",
         message: String(localized: "The title can't be shorter than \(titleMinCharacters) characters"),
-        fn: { $0.count >= titleMinCharacters }
+        /// Spaces alone don't count: "     " is not a valid title
+        fn: { $0.trimmingCharacters(in: .whitespacesAndNewlines).count >= titleMinCharacters }
     )
 ]
 
@@ -35,7 +36,7 @@ let descriptionValidator: [Validator] = [
     Validator(
         name: "Isn't empty",
         message: String(localized: "The description can't be empty"),
-        fn: { !$0.isEmpty }
+        fn: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     ),
     Validator(
         name: "Isn't too long",
@@ -45,7 +46,8 @@ let descriptionValidator: [Validator] = [
     Validator(
         name: "Isn't too short",
         message: String(localized: "The description can't be shorter than \(descriptionMinCharacters) characters"),
-        fn: { $0.count >= descriptionMinCharacters }
+        /// Spaces alone don't count: "     " is not a valid description
+        fn: { $0.trimmingCharacters(in: .whitespacesAndNewlines).count >= descriptionMinCharacters }
     )
 ]
 
@@ -65,7 +67,12 @@ let addressValidator: [Validator] = [
     ),
 ]
 
-let addressRegex = "[\\p{L}0-9\\s,.\\-#]"
+let addressRegex = "[\\p{L}\\p{M}\\p{N}\\s,.#/°º'’\\-]"
+
+/// Free text (title, description, facts...): letters (with accents and ñ), numbers,
+/// whitespace and common punctuation, including the "smart" quotes and dashes
+/// that the iOS keyboard inserts automatically (’ ‘ “ ” – —).
+let freeTextRegex = "[\\p{L}\\p{M}\\p{N}\\s.,;:¿?¡!()\"'‘’“”«»#/%$&@+=*_°º…\\-–—]"
 
 var emailValidator: [Validator] = [
     Validator(
@@ -146,7 +153,7 @@ let factsValidator: [Validator] = [
 ]
 
 /// Free text allowed in the facts (letters, numbers and common punctuation)
-let factsRegex = "[\\p{L}\\p{N}\\s,.;:¿?¡!()\"'#/%$-]"
+let factsRegex = freeTextRegex
 
 /// Optional notes when the issue happens repeatedly
 let recurrenceNotesMaxCharacters: Int = 200
@@ -179,7 +186,7 @@ let personNameValidator: [Validator] = [
     )
 ]
 
-let personNameRegex = "[\\p{L}\\s.'-]"
+let personNameRegex = "[\\p{L}\\p{M}\\s.'’-]"
 
 /// Name of a business (store, bar, workshop...)
 let businessNameMaxCharacters: Int = 100
@@ -196,7 +203,7 @@ let businessNameValidator: [Validator] = [
     )
 ]
 
-let businessNameRegex = "[\\p{L}\\p{N}\\s.,&'-]"
+let businessNameRegex = "[\\p{L}\\p{M}\\p{N}\\s.,&'’-]"
 
 /// Salvadoran phone numbers: 8 digits starting with 2 (landline), 6 or 7 (mobile)
 let phoneValidator: [Validator] = [

@@ -110,7 +110,7 @@ struct TextInput: View {
     init(name: String = "placeholder",
          label: String = "label",
          validators: [Validator] = [],
-         regex: RegexType = .customPattern("[a-zA-Z0-9,\\u00C0-\\u00FF ]"),
+         regex: RegexType = .customPattern(freeTextRegex),
          axis: Axis = .horizontal,
          message: String = "",
          isValid: Binding<Bool>,
@@ -153,7 +153,11 @@ struct TextInput: View {
                 .focused($isFocused)
                 .disabled(disabled)
                 .onChange(of: isFocused) { _, newValue in
-                    if newValue && status == .untouched {
+                    /// Errors show only once the user types (see onChange(of: value))
+                    /// or leaves the field, not as soon as it gets focus: the wizard
+                    /// focuses the first field automatically, so an "empty" error
+                    /// appeared before the user had a chance to write anything.
+                    if !newValue && status == .untouched {
                         status = .touched
                         validate(value)
                     }
@@ -231,15 +235,37 @@ struct TextInput: View {
     }
 
     private func filterValue(_ value: String) -> String {
-        
-       if case let .customPattern(regex) = regex {
-           let allowedPattern = "^(?:\(regex))$"
-           return String(value.filter { character in
-               String(character).range(of: allowedPattern, options: .regularExpression) != nil
-           })
+        guard case let .customPattern(pattern) = regex,
+              let allowed = AllowedCharactersRegexCache.regex(for: pattern) else {
+            return value
         }
-        
-        return value
+
+        return String(value.filter { character in
+            let text = String(character)
+            let range = NSRange(text.startIndex..., in: text)
+            return allowed.firstMatch(in: text, range: range) != nil
+        })
+    }
+}
+
+/// Compiles each "allowed characters" pattern only once.
+///
+/// Before, the pattern was recompiled for every character on every keystroke,
+/// which blocked the main thread while typing; the `onChange` rewrite of the
+/// binding then raced with the next keystrokes, moving the cursor and
+/// scrambling/dropping text.
+private enum AllowedCharactersRegexCache {
+    private static var cache: [String: NSRegularExpression] = [:]
+
+    static func regex(for pattern: String) -> NSRegularExpression? {
+        if let cached = cache[pattern] {
+            return cached
+        }
+        /// `+` so a character made of several scalars (e.g. "e" + combining
+        /// accent) is accepted when every scalar is allowed.
+        let compiled = try? NSRegularExpression(pattern: "^(?:\(pattern))+$")
+        cache[pattern] = compiled
+        return compiled
     }
 }
 

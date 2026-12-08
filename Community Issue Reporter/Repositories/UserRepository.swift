@@ -561,6 +561,18 @@ enum ImageError: Error {
 enum ReportError: Error {
     case noIdentifier
     case noCityIdentifier
+    case noReportSession
+}
+
+extension ReportError: LocalizedError {
+    var errorDescription: String? {
+        switch self {
+        case .noReportSession:
+            return String(localized: "We couldn't start your report. Check your connection and try again.")
+        case .noIdentifier, .noCityIdentifier:
+            return nil
+        }
+    }
 }
 
 

@@ -24,20 +24,24 @@ struct CustomBadgeView: View {
     var state: BadgeStates = .enabled
     var body: some View {
         
-        HStack {
+        HStack(spacing: 4) {
             Image(systemName: badge.icon)
                 .foregroundStyle(Color.theme.inputText)
 
+            /// Do not use fixedSize here: long titles (e.g. "Contraventions")
+            /// would force the parent card to grow wider than the screen.
             Text(badge.title)
-                .fixedSize()
                 .font(.caption)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .truncationMode(.tail)
                 .foregroundStyle(Color.theme.inputText)
         }
         .frame(maxWidth: .infinity)
         .frame(height: 24)
         .foregroundStyle(Color.clear)
         .padding(.vertical, 4)
-        .padding(.horizontal)
+        .padding(.horizontal, 8)
         .background(
             Capsule()
                 .fill(Color.theme.cardBackground)

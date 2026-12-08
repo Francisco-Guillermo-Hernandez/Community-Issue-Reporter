@@ -13,7 +13,7 @@ enum ResponsibleEntity: String, Codable {
     case anda = "ANDA"
     case vmt = "VMT"
     case civilProtection = "Protección Civil"
-    case shared = "Alcaldía / MOP"
+    case shared = "Alcaldía / MOP / MinSal"
 }
 
 let mattersToResolve: [MatterToSolve] = [
@@ -156,5 +156,15 @@ let mattersToResolve: [MatterToSolve] = [
         image: "zoshua-colah-XiJZ4r76Uik-unsplash",
         suggestions: ["lid", "sewer", "drainage"],
         primaryEntity: .municipality
+    ),
+    MatterToSolve(
+        id: 11,
+        title: String(localized: "Coexistence"),
+        description: String(localized: "Issues with neighbors"),
+        issueType: .contraventions,
+        severity: .low,
+        image: "afif-ramdhasuma-mv38TB_Ljj8-unsplash",
+        suggestions: ["contravention", "Issues with neighbors", "Coexistense"],
+        primaryEntity: .shared
     )
 ]

@@ -13,6 +13,21 @@ enum WizardElements: nonisolated Hashable, Sendable {
     case reportDescription
     case reportAddress
     
+    /// Facts step (contraventions)
+    case contraventionFacts
+    case contraventionRecurrence
+    case complainantFirstName
+    case complainantLastName
+    case complainantDocument
+    case complainantPhone
+    case complainantEmail
+    case offenderFirstName
+    case offenderLastName
+    case offenderBusinessName
+    case offenderDocument
+    case offenderPhone
+    case offenderEmail
+    
     case shareButton
     case copyCodeButton
     

@@ -22,8 +22,6 @@
 		56CD5D07301B31B4000327AB /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 56CD5D06301B31B4000327AB /* RevenueCatUI */; };
 		56CD5D0A301B31EA000327AB /* RevenueCatAdMob in Frameworks */ = {isa = PBXBuildFile; productRef = 56CD5D09301B31EA000327AB /* RevenueCatAdMob */; };
 		56D5D99D2F65284500183FCE /* WebP in Frameworks */ = {isa = PBXBuildFile; productRef = 56D5D99C2F65284500183FCE /* WebP */; };
-		75EBBCE24D95D665A38716A8 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 66F2DF7E515E1F4C93F60D5C /* FirebaseCrashlytics */; };
-		9E6A8F8E1097C2BD0C9759F0 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = CE559A6EA6A783051ACA27A9 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,7 +51,6 @@
 		56E42B502F46BC8C00AC84C7 /* Reportamelo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Reportamelo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		56E42B5D2F46BC8D00AC84C7 /* Community Issue ReporterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Community Issue ReporterTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		56E42B672F46BC8D00AC84C7 /* Community Issue ReporterUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Community Issue ReporterUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		CE559A6EA6A783051ACA27A9 /* GoogleService-Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -96,7 +93,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				75EBBCE24D95D665A38716A8 /* FirebaseCrashlytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -123,7 +119,6 @@
 				56E42B602F46BC8D00AC84C7 /* Community Issue ReporterTests */,
 				56E42B6A2F46BC8D00AC84C7 /* Community Issue ReporterUITests */,
 				56E42B512F46BC8C00AC84C7 /* Products */,
-				CE559A6EA6A783051ACA27A9 /* GoogleService-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -179,7 +174,6 @@
 				56E42B592F46BC8D00AC84C7 /* Sources */,
 				56E42B5A2F46BC8D00AC84C7 /* Frameworks */,
 				56E42B5B2F46BC8D00AC84C7 /* Resources */,
-				3FB9A2C058A0315C20A6F6B9 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -191,7 +185,6 @@
 			);
 			name = "Community Issue ReporterTests";
 			packageProductDependencies = (
-				66F2DF7E515E1F4C93F60D5C /* FirebaseCrashlytics */,
 			);
 			productName = "Community Issue ReporterTests";
 			productReference = 56E42B5D2F46BC8D00AC84C7 /* Community Issue ReporterTests.xctest */;
@@ -267,7 +260,6 @@
 				56CD5D03301B31B4000327AB /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 				56CD5D08301B31EA000327AB /* XCRemoteSwiftPackageReference "purchases-ios-admob" */,
 				56B4C7693035530B005AC872 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
-				C2D63247CF308CD254F61B30 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 56E42B512F46BC8C00AC84C7 /* Products */;
@@ -298,7 +290,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9E6A8F8E1097C2BD0C9759F0 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -310,28 +301,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		3FB9A2C058A0315C20A6F6B9 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",
-				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
-				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}.debug.dylib",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		56E42B4C2F46BC8C00AC84C7 /* Sources */ = {
@@ -611,7 +580,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Community Issue Reporter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Community Issue Reporter";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Reportamelo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Reportamelo";
 			};
 			name = Debug;
 		};
@@ -634,7 +603,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Community Issue Reporter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Community Issue Reporter";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Reportamelo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Reportamelo";
 			};
 			name = Release;
 		};
@@ -776,14 +745,6 @@
 				minimumVersion = 0.6.1;
 			};
 		};
-		C2D63247CF308CD254F61B30 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 12.17.0;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -836,11 +797,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 56D5D99B2F65284500183FCE /* XCRemoteSwiftPackageReference "Swift-WebP" */;
 			productName = WebP;
-		};
-		66F2DF7E515E1F4C93F60D5C /* FirebaseCrashlytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C2D63247CF308CD254F61B30 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCrashlytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

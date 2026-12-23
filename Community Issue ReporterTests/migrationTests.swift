@@ -7,7 +7,7 @@
 
 import Testing
 import SwiftData
-@testable import Community_Issue_Reporter
+@testable import Reportamelo
 
 struct migrationTests {
 

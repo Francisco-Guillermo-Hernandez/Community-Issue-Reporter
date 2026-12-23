@@ -104,7 +104,8 @@ struct MapPickerView: View {
                         UserAnnotation()
                     }
                     .mapStyle(mapStyle)
-                    .contentMargins(.leading, 32, for: .scrollContent)
+                    /// Same margin on both sides: otherwise the center of the map moves away from the marker
+                    .contentMargins(.horizontal, 32, for: .scrollContent)
                     .allowsHitTesting(true)
                     .onMapCameraChange { context in
                         selectedCoordinate = context.camera.centerCoordinate

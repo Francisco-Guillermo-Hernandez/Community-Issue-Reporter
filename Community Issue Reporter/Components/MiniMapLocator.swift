@@ -58,8 +58,9 @@ struct MiniMapLocator: View {
                 Map(position: $cameraPosition, interactionModes: [.pan, .rotate]) {
                     UserAnnotation()
                 }
-                .contentMargins(.bottom, 8, for: .scrollContent)
-                .contentMargins(.leading, 8, for: .scrollContent)
+                /// Same margin on every side: otherwise the center of the map moves away from the marker
+                .contentMargins(.vertical, 8, for: .scrollContent)
+                .contentMargins(.horizontal, 8, for: .scrollContent)
                 .task {
                     if settings.useMyCurrentLocation {
                         centerOnUser()

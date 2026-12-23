@@ -38,6 +38,7 @@ struct MapPickerView: View {
     @State private var hasCenteredOnUser: Bool
     @State private var locationManager = LocationManager()
     @State private var searchCompleter = SearchCompleter()
+    @State private var spotsController = ReportSpotsController()
     @FocusState private var isSearchFocused: Bool
     
     @State private var address: String
@@ -101,6 +102,7 @@ struct MapPickerView: View {
                 
                 ZStack {
                     Map(position: $cameraPosition) {
+                        ReportSpotPins(spots: spotsController.spots)
                         UserAnnotation()
                     }
                     .mapStyle(mapStyle)
@@ -112,6 +114,11 @@ struct MapPickerView: View {
                         locator.cityId = ""
                         ReportDataModel.shared.locator.cityId = ""
                         handleMapMovement(center: context.camera.centerCoordinate)
+                        spotsController.mapDidMove(
+                            to: context.camera.centerCoordinate,
+                            span: context.region.span,
+                            modifying: ReportDataModel.shared.report.id
+                        )
                     }
                     .onMapCameraChange(frequency: .onEnd) { context in
                         // onChange will be called when handleMapMovement finishes
@@ -141,6 +148,7 @@ struct MapPickerView: View {
                     centerMarker
                     mapControls
                 }
+                .existingReportTip(spotsController, offset: 32)
             }
             .overlay {
                 if isSearchFocused {

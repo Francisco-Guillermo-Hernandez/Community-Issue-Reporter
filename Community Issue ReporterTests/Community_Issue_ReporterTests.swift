@@ -6,7 +6,7 @@
 //
 
 import Testing
-@testable import Community_Issue_Reporter
+@testable import Reportamelo
 
 struct Community_Issue_ReporterTests {
 

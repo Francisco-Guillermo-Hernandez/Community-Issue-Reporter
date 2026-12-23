@@ -216,5 +216,15 @@ final class MapExplorerRepository {
         }
 
     }
+    
+    func spots(in area: SpotsArea) async throws -> [ReportSpot] {
+        return try await service.spots(
+            q: SpotsQueryParams(
+                lat: area.center.lat,
+                lng: area.center.lng,
+                radius: Int(area.radius.rounded())
+            )
+        )
+    }
 
 }

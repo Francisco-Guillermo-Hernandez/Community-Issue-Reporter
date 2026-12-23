@@ -28,6 +28,7 @@ struct MiniMapLocator: View {
     @State private var notAllowedCountry: Bool = false
     @State private var isAwaitingLocation: Bool = false
     @State private var type: ChangeLocationType = .automatic
+    @State private var spotsController = ReportSpotsController()
     
     private let span = MKCoordinateSpan(latitudeDelta: 0.00704, longitudeDelta: 0.00704)
     
@@ -56,10 +57,12 @@ struct MiniMapLocator: View {
         ZStack(alignment: .center) {
             ZStack(alignment: .topLeading) {
                 Map(position: $cameraPosition, interactionModes: [.pan, .rotate]) {
+                    ReportSpotPins(spots: spotsController.spots, size: 28)
                     UserAnnotation()
                 }
-                .contentMargins(.bottom, 8, for: .scrollContent)
-                .contentMargins(.leading, 8, for: .scrollContent)
+                /// Same margin on every side: otherwise the center of the map moves away from the marker
+                .contentMargins(.vertical, 8, for: .scrollContent)
+                .contentMargins(.horizontal, 8, for: .scrollContent)
                 .task {
                     if settings.useMyCurrentLocation {
                         centerOnUser()
@@ -83,6 +86,11 @@ struct MiniMapLocator: View {
                     }
                     
                     handleMapMovement(center: context.camera.centerCoordinate, locationType)
+                    spotsController.mapDidMove(
+                        to: context.camera.centerCoordinate,
+                        span: context.region.span,
+                        modifying: ReportDataModel.shared.report.id
+                    )
                     
                     coordinate = Coordinate(
                         lat: context.camera.centerCoordinate.latitude,
@@ -122,6 +130,7 @@ struct MiniMapLocator: View {
             
             centerMarker
         }
+        .existingReportTip(spotsController, offset: 20)
     }
     
     

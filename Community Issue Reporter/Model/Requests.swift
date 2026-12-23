@@ -21,6 +21,14 @@ struct MapExplorerQueryParams: Encodable {
     var statusIds: [Int]
 }
 
+struct SpotsQueryParams: Encodable {
+
+    var lat: Double
+    var lng: Double
+    var radius: Int
+    var unit: String = "m"
+}
+
 struct PaginatedRequestQueryParams: Encodable {
     let page: Int?
     let limit: Int?

@@ -17,7 +17,7 @@ struct ReportSpotsTests {
     private final class Backend {
         var spots: [ReportSpot]
         var fails = false
-        /// While it is open the responses wait for it.
+        /// The responses wait until it finishes.
         var gate: AsyncStream<Void>?
         var requests: [SpotsArea] = []
 
@@ -27,7 +27,7 @@ struct ReportSpotsTests {
             requests.append(area)
             if fails { throw Offline() }
             let response = spots
-            if let gate { for await _ in gate {} }
+            _ = await gate?.first { _ in true }
             return response
         }
     }
@@ -117,6 +117,7 @@ struct ReportSpotsTests {
         backend.spots = [ReportSpot(id: "other", lat: 13.7364, lng: -89.1807)]
         try await move(controller, to: .init(latitude: 13.7364, longitude: -89.1807))
         #expect(backend.requests.count == 2)
+        #expect(controller.spots == [next, far])
 
         /// Back in the loaded area before the response arrives
         try await move(controller, to: place)

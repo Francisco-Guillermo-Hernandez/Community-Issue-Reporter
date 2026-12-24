@@ -17,6 +17,8 @@ struct ReportSpotsTests {
     private final class Backend {
         var spots: [ReportSpot]
         var fails = false
+        /// While it is open the responses wait for it.
+        var gate: AsyncStream<Void>?
         var requests: [SpotsArea] = []
 
         init(_ spots: [ReportSpot] = []) { self.spots = spots }
@@ -24,7 +26,9 @@ struct ReportSpotsTests {
         func load(_ area: SpotsArea) async throws -> [ReportSpot] {
             requests.append(area)
             if fails { throw Offline() }
-            return spots
+            let response = spots
+            if let gate { for await _ in gate {} }
+            return response
         }
     }
 
@@ -101,6 +105,25 @@ struct ReportSpotsTests {
         /// The area wasn't loaded, so it is requested again
         try await move(controller, to: .init(latitude: 13.7364, longitude: -89.1807))
         #expect(backend.requests.count == 3)
+    }
+
+    @Test func ignoresALateResponseAfterComingBack() async throws {
+        let backend = Backend([next, far])
+        let controller = ReportSpotsController(loadSpots: backend.load)
+        try await move(controller, to: place)
+
+        let (gate, opener) = AsyncStream<Void>.makeStream()
+        backend.gate = gate
+        backend.spots = [ReportSpot(id: "other", lat: 13.7364, lng: -89.1807)]
+        try await move(controller, to: .init(latitude: 13.7364, longitude: -89.1807))
+        #expect(backend.requests.count == 2)
+
+        /// Back in the loaded area before the response arrives
+        try await move(controller, to: place)
+        opener.finish()
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(controller.spots == [next, far])
+        #expect(controller.spotInPlace == next)
     }
 
     @Test func theRadiusStaysInTheLimitsOfTheEndpoint() {

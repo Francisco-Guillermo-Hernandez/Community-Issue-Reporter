@@ -17,7 +17,20 @@ final class MapExplorerController {
     static let shared = MapExplorerController()
     var authViewModel: AuthViewModel?
     var settings: SettingsStore?
-    var reports: [MapExplorerReport] = []
+    /// The reports listed by the backend.
+    var reports: [MapExplorerReport] = [] {
+        didSet {
+            /// Once a report is listed, the backend decides when it is shown.
+            guard !recentReports.isEmpty else { return }
+            let listed = Set(reports.map(\.id))
+            recentReports.removeAll { listed.contains($0.id) }
+        }
+    }
+    /// Reports just sent from this device. The backend doesn't list them until they are
+    /// validated: without them on the map, the same problem could be reported twice.
+    private(set) var recentReports: [MapExplorerReport] = []
+    /// The recent ones are shown whatever the filter is.
+    var visibleReports: [MapExplorerReport] { reports + recentReports }
     var hasCenteredOnUser = false
     var searchText = ""
     var selectedStatuses: Set<IssueStatus> = Set(IssueStatus.allCases)
@@ -49,6 +62,30 @@ final class MapExplorerController {
             IssueStatus.petitionToSign.title,
             IssueStatus.assigned.title,
         ]
+    }
+    
+    // MARK: - Recent reports
+    
+    /// - Parameter id: the recent report it takes the place of, e.g. the one shown while
+    /// this was being sent.
+    func showRecent(_ report: MapExplorerReport, replacing id: String? = nil) {
+        recentReports.removeAll { $0.id == report.id || $0.id == id }
+        guard !reports.contains(where: { $0.id == report.id }) else { return }
+        recentReports.append(report)
+    }
+    
+    /// Does nothing when the report is not a recent one.
+    func updateRecent(_ report: MapExplorerReport) {
+        guard let index = recentReports.firstIndex(where: { $0.id == report.id }) else { return }
+        recentReports[index] = report
+    }
+    
+    func removeRecent(_ id: String) {
+        recentReports.removeAll { $0.id == id }
+    }
+    
+    func hasRecentReport(at coordinate: Coordinate) -> Bool {
+        recentReports.contains { $0.lat == coordinate.lat && $0.lng == coordinate.lng }
     }
     
     private var currentFetchID = UUID()

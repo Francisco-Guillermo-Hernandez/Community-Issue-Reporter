@@ -119,14 +119,14 @@ class ReportController {
         
     }
     
-    func modify(using model: ReportDataModel, with attachments: [PhotoUploadTracker]) async {
+    /// Returns whether the changes were saved.
+    func modify(using model: ReportDataModel, with attachments: [PhotoUploadTracker]) async -> Bool {
         do {
-            guard let id = model.report.id else { return }
+            guard let id = model.report.id else { throw ReportError.noIdentifier }
             self.reportId = id
             
-            guard let url = model.report.shareUrl else { return }
-            
-            shareableLink = url
+            /// Without a link there is nothing to share, but the report can be modified.
+            shareableLink = model.report.shareUrl ?? ""
             
             model.applyContravention()
             
@@ -137,8 +137,10 @@ class ReportController {
             if result == .updated {
                 _ = try await submitGroupedAttachments(with: attachments, using: model)
             }
+            return true
         } catch {
             showAlert(message: error.localizedDescription)
+            return false
         }
     }
     
@@ -150,14 +152,16 @@ class ReportController {
             
             if model.report.reportState == .modifying {
                
-                /// Updating elements
-                await modify(using: model, with: attachments)
-                
-                /// remove elements
-                model.removeAttachments()
-                
-                /// Closure
-                onComplete()
+                /// Updating elements. If it fails the wizard stays where it is, to try again.
+                if await modify(using: model, with: attachments) {
+                    MapExplorerController.shared.updateRecent(recentReport(from: model))
+                    
+                    /// remove elements
+                    model.removeAttachments()
+                    
+                    /// Closure
+                    onComplete()
+                }
                
             } else {
                 
@@ -191,6 +195,8 @@ class ReportController {
                         }
                     }
                     
+                    MapExplorerController.shared.showRecent(recentReport(from: model))
+                    
                     /// remove elements
                     model.removeAttachments()
                     
@@ -221,6 +227,17 @@ class ReportController {
         }
      }
      
+    
+    /// The report that was just sent, for the map: the backend doesn't list it until it is
+    /// validated.
+    private func recentReport(from model: ReportDataModel) -> MapExplorerReport {
+        MapExplorerReport(
+            model.report,
+            id: reportId,
+            cityId: model.locator.cityId,
+            shareUrl: shareableLink
+        )
+    }
     
     private func showAlert(message: String) {
         presentAlert = true

@@ -44,7 +44,7 @@ struct MapExplorerView: View {
                 Map(position: $appState.cameraPosition) {
                     UserAnnotation()
                     
-                    ForEach(controller.reports) { report in
+                    ForEach(controller.visibleReports) { report in
                         Annotation(report.title, coordinate: report.clLocation) {
                             annotationView(report)
                         }

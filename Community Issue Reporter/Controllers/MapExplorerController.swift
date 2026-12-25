@@ -392,9 +392,11 @@ final class MapExplorerController {
 final class LocationManager: NSObject, CLLocationManagerDelegate {
     let manager = CLLocationManager()
     var lastLocation: CLLocation?
+    private(set) var authorizationStatus: CLAuthorizationStatus = .notDetermined
     
     override init() {
         super.init()
+        authorizationStatus = manager.authorizationStatus
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
     }
@@ -404,6 +406,7 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
     }
     
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        authorizationStatus = manager.authorizationStatus
         switch manager.authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse:
             manager.startUpdatingLocation()

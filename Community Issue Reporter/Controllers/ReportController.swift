@@ -245,12 +245,12 @@ class ReportController {
     }
 
         
-    /// Puts the wizard back on its first step and forgets the previous report.
+    /// Puts the wizard back on the step it starts with and forgets the previous report.
     ///
     /// The controller lives in the wizard's `@State`, which SwiftUI keeps when the
     /// same NavigationLink is opened again; without this, reopening the wizard after
     /// a submission showed the confirmation step with the previous report's code.
-    func reset() {
+    func reset(to step: ReportStep = .location) {
         reportId = ""
         shareableLink = ""
         isLoading = false
@@ -258,7 +258,7 @@ class ReportController {
         alertMessage = ""
         presentSessionError = false
         groupingResult = nil
-        currentStep = .location
+        currentStep = step
     }
 
     func configureSteps(for issueType: IssueTypes) {

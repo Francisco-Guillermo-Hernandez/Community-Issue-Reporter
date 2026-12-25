@@ -83,6 +83,11 @@ class ReportController {
         model.syncReportContainer()
         model.applyContravention()
         
+        /// Quick reports set their own mode: anything else comes from the full form.
+        if model.report.creationMode == nil {
+            model.report.creationMode = .full
+        }
+        
         let result = try await ReportRepository.shared.create(using: model)
         model.report.id = result
         self.reportId = result

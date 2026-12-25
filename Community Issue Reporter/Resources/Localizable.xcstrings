@@ -4885,6 +4885,28 @@
         }
       }
     },
+    "Express" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Express"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exprés"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expresso"
+          }
+        }
+      }
+    },
     "Facts" : {
       "localizations" : {
         "en" : {
@@ -5287,6 +5309,28 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Para a categoria selecionada, o número mínimo de assinaturas é %lld "
+          }
+        }
+      }
+    },
+    "Full" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completo"
           }
         }
       }

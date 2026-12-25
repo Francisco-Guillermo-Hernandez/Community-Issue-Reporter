@@ -67,18 +67,36 @@ final class ReportSpotsController {
         isTipVisible = false
     }
 
+    /// The report that is already in a place, for when there is no map moving under it.
+    func reportedSpot(at place: Coordinate) async -> ReportSpot? {
+        do {
+            let area = SpotsArea(center: place, radius: Self.samePlaceDistance)
+            return nearestSpot(to: place, among: try await loadSpots(area))
+        } catch {
+            /// The spots are only a hint: a report can be created without them.
+            #if DEBUG
+            print("[SPOTS] failed to load the spots: \(error)")
+            #endif
+            return nil
+        }
+    }
+
     private func checkPickedPlace() {
         guard let pickedPlace else { return }
 
-        let nearest = spots
-            .map { (spot: $0, distance: distance(initial: pickedPlace, final: $0.coordinate)) }
-            .filter { $0.distance <= Self.samePlaceDistance }
-            .min { $0.distance < $1.distance }?
-            .spot
+        let nearest = nearestSpot(to: pickedPlace, among: spots)
 
         /// A tip closed by the user stays closed until another spot is picked.
         guard nearest?.id != spotInPlace?.id else { return }
         spotInPlace = nearest
         isTipVisible = nearest != nil
+    }
+
+    private func nearestSpot(to place: Coordinate, among spots: [ReportSpot]) -> ReportSpot? {
+        spots
+            .map { (spot: $0, distance: distance(initial: place, final: $0.coordinate)) }
+            .filter { $0.distance <= Self.samePlaceDistance }
+            .min { $0.distance < $1.distance }?
+            .spot
     }
 }

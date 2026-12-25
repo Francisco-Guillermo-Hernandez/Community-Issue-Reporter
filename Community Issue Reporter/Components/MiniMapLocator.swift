@@ -20,6 +20,7 @@ struct MiniMapLocator: View {
     @Binding var isLoading: Bool
     @Environment(SettingsStore.self) var settings
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isReportLocationPreset) private var isLocationPreset
     var onExpandMap: ((Coordinate) -> Void)?
     var onChange: (ChangeLocationType) -> Void
     @State private var cameraPosition: MapCameraPosition
@@ -64,7 +65,7 @@ struct MiniMapLocator: View {
                 .contentMargins(.vertical, 8, for: .scrollContent)
                 .contentMargins(.horizontal, 8, for: .scrollContent)
                 .task {
-                    if settings.useMyCurrentLocation {
+                    if settings.useMyCurrentLocation && !isLocationPreset {
                         centerOnUser()
                     }
                 }

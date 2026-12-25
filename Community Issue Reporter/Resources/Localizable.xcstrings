@@ -822,6 +822,72 @@
         }
       }
     },
+    "A burned out street light was reported at this location." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A burned out street light was reported at this location."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se reportó una lámpara quemada del alumbrado público en este lugar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma lâmpada de rua queimada foi relatada neste local."
+          }
+        }
+      }
+    },
+    "A fallen tree was reported at this location." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fallen tree was reported at this location."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se reportó un árbol caído en este lugar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma árvore caída foi relatada neste local."
+          }
+        }
+      }
+    },
+    "A pothole was reported at this location." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pothole was reported at this location."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se reportó un bache en este lugar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um buraco foi relatado neste local."
+          }
+        }
+      }
+    },
     "About" : {
       "localizations" : {
         "en" : {
@@ -2145,6 +2211,28 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Lâmpadas queimadas ou ausentes, ou solicitação de instalação ou troca"
+          }
+        }
+      }
+    },
+    "Burned out light" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Burned out light"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lámpara quemada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lâmpada queimada"
           }
         }
       }
@@ -4885,6 +4973,28 @@
         }
       }
     },
+    "Express" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Express"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exprés"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expresso"
+          }
+        }
+      }
+    },
     "Facts" : {
       "localizations" : {
         "en" : {
@@ -5015,6 +5125,28 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Não foi possível salvar a configuração após %lld tentativas."
+          }
+        }
+      }
+    },
+    "Fallen tree" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fallen tree"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Árbol caído"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Árvore caída"
           }
         }
       }
@@ -5287,6 +5419,28 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Para a categoria selecionada, o número mínimo de assinaturas é %lld "
+          }
+        }
+      }
+    },
+    "Full" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completo"
           }
         }
       }
@@ -7163,6 +7317,28 @@
         }
       }
     },
+    "Looking up the address…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking up the address…"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando la dirección…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando o endereço…"
+          }
+        }
+      }
+    },
     "Low" : {
       "localizations" : {
         "en" : {
@@ -7514,6 +7690,28 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Modificar"
+          }
+        }
+      }
+    },
+    "Modify report" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modify report"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificar reporte"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificar relato"
           }
         }
       }
@@ -8912,6 +9110,28 @@
         }
       }
     },
+    "Other problem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other problem"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otro problema"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro problema"
+          }
+        }
+      }
+    },
     "Out of bounds" : {
       "localizations" : {
         "en" : {
@@ -9567,6 +9787,28 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Políticas (Diretrizes da Comunidade)"
+          }
+        }
+      }
+    },
+    "Pothole" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pothole"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bache"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buraco"
           }
         }
       }
@@ -11246,6 +11488,28 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Enviar Solicitação Novamente"
+          }
+        }
+      }
+    },
+    "Sending your report…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending your report…"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviando su reporte…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviando seu relato…"
           }
         }
       }
@@ -14071,6 +14335,50 @@
         }
       }
     },
+    "We couldn't find the address of this place." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't find the address of this place."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No encontramos la dirección de este lugar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não encontramos o endereço deste local."
+          }
+        }
+      }
+    },
+    "We couldn't send your report" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't send your report"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No pudimos enviar su reporte"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível enviar seu relato"
+          }
+        }
+      }
+    },
     "We couldn't start your report" : {
       "localizations" : {
         "en" : {
@@ -14243,6 +14551,28 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Site"
+          }
+        }
+      }
+    },
+    "What do you see here?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What do you see here?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué ves aquí?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que você vê aqui?"
           }
         }
       }

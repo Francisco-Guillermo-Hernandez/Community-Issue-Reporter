@@ -53,6 +53,8 @@ final class Report: Identifiable, Codable, Hashable {
     var shareUrl: String?
     var observations: String?
     var contravention: Contravention?
+    /// How it was created. Older reports don't have it.
+    var creationMode: CreationMode?
     init(
             id: String? = nil,
             coordinate: Coordinate,
@@ -77,7 +79,8 @@ final class Report: Identifiable, Codable, Hashable {
             reportContainer: String? = nil,
             shareUrl: String? = nil,
             observations: String? = nil,
-            contravention: Contravention? = nil
+            contravention: Contravention? = nil,
+            creationMode: CreationMode? = nil
         ) {
             self.id = id
             self.coordinate = coordinate
@@ -103,6 +106,7 @@ final class Report: Identifiable, Codable, Hashable {
             self.shareUrl = shareUrl
             self.observations = observations
             self.contravention = contravention
+            self.creationMode = creationMode
         }
 
     func update(from other: Report) {
@@ -129,6 +133,7 @@ final class Report: Identifiable, Codable, Hashable {
         self.shareUrl = other.shareUrl
         self.observations = other.observations
         self.contravention = other.contravention
+        self.creationMode = other.creationMode
     }
 }
 
@@ -159,6 +164,7 @@ struct ReportDAO: Identifiable, Codable {
     var shareUrl: String?
     var observations: String?
     var contravention: Contravention?
+    var creationMode: CreationMode?
     
     init(_ report: Report) {
         self.id = report.id
@@ -185,6 +191,7 @@ struct ReportDAO: Identifiable, Codable {
         self.shareUrl = report.shareUrl
         self.observations = report.observations
         self.contravention = report.contravention
+        self.creationMode = report.creationMode
     }
     
     func toModel() -> Report {
@@ -213,6 +220,7 @@ struct ReportDAO: Identifiable, Codable {
             shareUrl: self.shareUrl,
             observations: self.observations,
             contravention: self.contravention,
+            creationMode: self.creationMode,
         )
     }
 }

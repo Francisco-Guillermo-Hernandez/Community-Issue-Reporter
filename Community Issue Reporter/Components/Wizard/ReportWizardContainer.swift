@@ -28,20 +28,39 @@ struct ReportWizardContainer: View {
     /// Matter chosen for a new report. The wizard resets the model with it before
     /// requesting a session, so both happen in a guaranteed order.
     var matter: MatterToSolve? = nil
+    /// Place already picked on the map for a new report.
+    var initialCoordinate: Coordinate? = nil
+    /// City and address of that place, when they are already known.
+    var initialLocator: Locator? = nil
+    /// Step the wizard opens with.
+    var initialStep: ReportStep = .location
+    /// Replaces the dismissal of "Done", when leaving has to close more than the wizard.
+    var onDone: (() -> Void)? = nil
     
     init(
         model: ReportDataModel,
         onCompletion: @escaping (String, AlertType) -> Void,
         showCancelButton: Bool = false,
         reportToModify: Report? = nil,
-        matter: MatterToSolve? = nil
+        matter: MatterToSolve? = nil,
+        initialCoordinate: Coordinate? = nil,
+        initialLocator: Locator? = nil,
+        initialStep: ReportStep = .location,
+        onDone: (() -> Void)? = nil
     ) {
         self.model = model
         self.onCompletion = onCompletion
         self.showCancelButton = showCancelButton
         self.reportToModify = reportToModify
         self.matter = matter
-        self.controller = ReportController()
+        self.initialCoordinate = initialCoordinate
+        self.initialLocator = initialLocator
+        self.initialStep = initialStep
+        self.onDone = onDone
+        let controller = ReportController()
+        /// From the first frame: the map of the location step looks up its address on sight
+        controller.currentStep = initialStep
+        self.controller = controller
     }
     
     var body: some View {
@@ -83,6 +102,8 @@ struct ReportWizardContainer: View {
                                             LocationStepView(model)
                                         case .media:
                                             MediaStepView(model, $model.uploadTrackers)
+                                                /// The wizard can open here, before its session arrives
+                                                .disabled(!isSessionReady)
                                         case .facts:
                                             FactsView(model, $focusedField)
                                         case .details:
@@ -204,10 +225,12 @@ struct ReportWizardContainer: View {
             Text(String(localized: "The information you entered will be lost.", comment: "Report wizard: message of the alert shown when leaving with unsaved data"))
         }
         .sensoryFeedback(.success, trigger: controller.doneTrigger)
+        /// A report being modified keeps its place, wherever the user is now
+        .environment(\.isReportLocationPreset, initialCoordinate != nil || reportToModify != nil)
         .task {
             /// Start every new wizard session from the first step, even when SwiftUI
             /// reuses this view's state from a previous (already submitted) report.
-            controller.reset()
+            controller.reset(to: initialStep)
 
             if let reportToModify {
                 model.prepareForModification(reportToModify)
@@ -220,6 +243,10 @@ struct ReportWizardContainer: View {
                 /// wiping the container that startRePorting just set.
                 model.clear()
                 model.setMatterToSolve(matter)
+                
+                if let initialCoordinate {
+                    model.setPlace(initialCoordinate, locator: initialLocator)
+                }
             }
             
             /// The flow depends on the matter: contraventions add the "Facts" step.
@@ -365,6 +392,13 @@ struct ReportWizardContainer: View {
         guard controller.currentStep != .confirmation else { return false }
         /// Editing an existing report: any step may hold unsaved changes.
         if model.report.reportState == .modifying { return true }
+        /// Opened past the location and still untouched: the place is not lost, it was
+        /// picked on the map this wizard was opened from.
+        if initialLocator != nil, controller.currentStep == initialStep,
+           model.report.coordinate == initialCoordinate, model.uploadTrackers.isEmpty,
+           model.report.title.isEmpty, model.report.description.isEmpty {
+            return false
+        }
         return controller.currentStep != .location || model.isDifferentLocation
     }
 
@@ -386,7 +420,11 @@ struct ReportWizardContainer: View {
     func done() {
         controller.doneTrigger.toggle()
         model.clear()
-        dismiss()
+        if let onDone {
+            onDone()
+        } else {
+            dismiss()
+        }
     }
 }
 

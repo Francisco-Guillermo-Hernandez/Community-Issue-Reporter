@@ -126,6 +126,23 @@ struct ReportSpotsTests {
         #expect(controller.spots == [next, far])
         #expect(controller.spotInPlace == next)
     }
+  
+    @Test func tellsTheReportThatIsAlreadyInAPlace() async {
+        let backend = Backend([next, far])
+        let controller = ReportSpotsController(loadSpots: backend.load)
+        let here = Coordinate(lat: place.latitude, lng: place.longitude)
+
+        let near = await controller.reportedSpot(at: here)
+        #expect(near == next)
+
+        /// About 100 meters away
+        let away = await controller.reportedSpot(at: .init(lat: 13.7274, lng: -89.1807))
+        #expect(away == nil)
+
+        backend.fails = true
+        let offline = await controller.reportedSpot(at: here)
+        #expect(offline == nil)
+    }
 
     @Test func theRadiusStaysInTheLimitsOfTheEndpoint() {
         let center = Coordinate(lat: 13.7264, lng: -89.1807)

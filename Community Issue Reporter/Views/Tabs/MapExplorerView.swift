@@ -29,9 +29,20 @@ struct MapExplorerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var router = DeepLinkRouter.shared
     @State private var showLocationAlert = false
+    /// Checks a long press on the map and opens the quick report popup.
+    @State private var quickReport = QuickReportLauncher()
     @State private var monetizationManager = MonetizationManager.shared
     
     private let animation = Animation.easeInOut(duration: 0.25)
+    
+    /// Whether a point of the screen is on the icon of a report.
+    private func isOnReport(_ point: CGPoint, in proxy: MapProxy) -> Bool {
+        controller.visibleReports.contains { report in
+            guard let icon = proxy.convert(report.clLocation, to: .global) else { return false }
+            /// The icons are about 44 points wide, plus some room for the finger
+            return hypot(point.x - icon.x, point.y - icon.y) <= 30
+        }
+    }
     
     var progress: CGFloat {
         return max(min(offsetY / 100, 1), 0)
@@ -44,7 +55,7 @@ struct MapExplorerView: View {
                 Map(position: $appState.cameraPosition) {
                     UserAnnotation()
                     
-                    ForEach(controller.reports) { report in
+                    ForEach(controller.visibleReports) { report in
                         Annotation(report.title, coordinate: report.clLocation) {
                             annotationView(report)
                         }
@@ -53,7 +64,18 @@ struct MapExplorerView: View {
                     if let searchMarker = controller.searchMarker {
                         Marker(searchMarker.title, coordinate: searchMarker.coordinate)
                     }
+                    
+                    /// The marker gives way to the icon of the report as soon as it is sent
+                    if let spot = quickReport.pressedSpot, !controller.hasRecentReport(at: spot.coordinate) {
+                        Marker(String(), coordinate: spot.coordinate.locationCoordinate)
+                    }
                 }
+                .gesture(MapLongPressGesture { point in
+                    /// A press on an existing report doesn't create another one
+                    guard !isOnReport(point, in: proxy),
+                          let pressed = proxy.convert(point, from: .global) else { return }
+                    quickReport.longPress(at: Coordinate(lat: pressed.latitude, lng: pressed.longitude))
+                })
                 .contentMargins(.leading, 32, for: .scrollContent)
                 .contentMargins(.bottom, 90, for: .scrollContent)
                 .onMapCameraChange(frequency: .onEnd) { context in
@@ -79,6 +101,15 @@ struct MapExplorerView: View {
             }
         }
         .ignoresSafeArea(edges: .bottom)
+        .overlay {
+            if quickReport.isChecking {
+                ProgressView()
+                    .controlSize(.large)
+                    .padding(.themeSpacing * 4)
+                    .background(.regularMaterial, in: .circle)
+                    .accessibilityLabel("Looking up the address…")
+            }
+        }
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 16) {
                 CustomTabBar(
@@ -127,6 +158,23 @@ struct MapExplorerView: View {
         }
         .sheet(item: $controller.expandedItem) { report in
             DetailView(report: report)
+        }
+        .sheet(item: $quickReport.presented, onDismiss: quickReport.popupDismissed) { report in
+            QuickReportSheet(report: report)
+        }
+        .sheet(isPresented: $quickReport.showReportLimit, onDismiss: quickReport.limitDismissed) {
+            ReportLimit { interaction in
+                quickReport.answerLimit(interaction)
+            }
+            .interactiveDismissDisabled()
+        }
+        .alert(String(localized: "Out of bounds"), isPresented: $quickReport.showOutOfBounds) {
+            Button(String(localized: "OK"), role: .cancel) {}
+        } message: {
+            Text(String(localized: "This country is not supported at the moment."))
+        }
+        .sensoryFeedback(.impact(weight: .medium), trigger: quickReport.pressedSpot?.id) { _, newSpot in
+            newSpot != nil
         }
         .sheet(isPresented: $router.isPresented) {
             DetailView(report: router.report)

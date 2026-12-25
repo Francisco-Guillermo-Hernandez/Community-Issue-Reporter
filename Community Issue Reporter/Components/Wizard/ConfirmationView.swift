@@ -6,10 +6,8 @@
 //
 
 import SwiftUI
-import UIKit
 
 struct ConfirmationView: View {
-    @State private var showCopiedCodeMicroInteraction: Bool = false
     @State private var isAnimating: Bool = true
     
     @Binding var id: String
@@ -53,48 +51,7 @@ struct ConfirmationView: View {
                     
             }
             
-            VStack(spacing: .themeSpacing * 3) {
-                VStack {
-                    Text(id)
-                        .font(.system(.caption, design: .monospaced))
-                        .kerning(0.69)
-                        .textSelection(.enabled)
-                        .accessibilityIdentifier("report-code-text")
-                        .id(id)
-                    
-                }
-                .padding()
-                .padding(.horizontal)
-                .background(Color.theme.cardBackground)
-                .contentShape(RoundedRectangle(cornerRadius: .themeRadius * 1, style: .continuous))
-                .clipShape(RoundedRectangle(cornerRadius: .themeRadius * 1, style: .continuous))
-                .glassEffect( in: RoundedRectangle(cornerRadius: .themeRadius * 1, style: .continuous))
-                
-                HStack {
-                    ThemedButton(
-                        message: message,
-                        action: copyToPasteboard,
-                        type: .outline,
-                        style: .normal,
-                        icon: icon
-                    )
-                    .id(WizardElements.copyCodeButton)
-                    .accessibilityIdentifier("copy-report-code")
-                    
-                    ThemedButton(
-                        message: String(localized: "Share Report"),
-                        action: {
-                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                            shareFromClosure(item: buildShareURL(for: url)!)
-                        },
-                        type: .outline,
-                        style: .normal,
-                        icon: "square.and.arrow.up"
-                    )
-                    .accessibilityIdentifier("share-report")
-                }
-                    
-            }
+            ReportCodeActions(reportId: id, shareLink: url)
             
             Color.clear
                 .frame(height: 1)
@@ -103,32 +60,6 @@ struct ConfirmationView: View {
         .frame(maxWidth: .infinity)
         .padding(.bottom, 100)
         .padding(.vertical, 12)
-    }
-    
-    // MARK: - Logic
-    
-    private var message: String {
-        showCopiedCodeMicroInteraction ? String(localized: "Copied!") : String(localized: "Copy report code")
-    }
-    
-    private var icon: String {
-        showCopiedCodeMicroInteraction ? "checkmark" : "document.on.document"
-    }
-    
-    private func copyToPasteboard() -> Void {
-        UIPasteboard.general.string = id
-        
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) {
-          showCopiedCodeMicroInteraction = true
-        }
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-            withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) {
-                showCopiedCodeMicroInteraction = false
-            }
-        }
     }
 }
 

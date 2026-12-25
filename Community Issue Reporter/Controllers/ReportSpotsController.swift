@@ -40,10 +40,12 @@ final class ReportSpotsController {
         pickedPlace = place
         checkPickedPlace()
 
+        /// Also when the area is already loaded: a late response would replace its spots.
+        loadTask?.cancel()
+
         let visibleArea = SpotsArea(center: place, span: span)
         if let loadedArea, loadedArea.contains(visibleArea) { return }
 
-        loadTask?.cancel()
         loadTask = Task {
             let area = visibleArea.widened
             do {

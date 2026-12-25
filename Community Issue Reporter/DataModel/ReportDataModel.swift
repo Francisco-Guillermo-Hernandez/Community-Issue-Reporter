@@ -27,7 +27,8 @@ final class ReportDataModel {
     var isLoadingAddress: Bool = false
     /// Inputs of the "Facts" step, only used when the matter is a contravention.
     var contraventionForm = ContraventionForm()
-    private init() {
+    /// The wizard uses `shared`; a quick report creates its own to leave that draft alone.
+    init() {
         self.reportSession = Self.emptySession()
     
         
@@ -129,6 +130,21 @@ final class ReportDataModel {
     func updateLocator(with locator: Locator) {
         self.locator = locator
         self.report.address = self.locator.address
+    }
+    
+    /// Puts a new report on a place already picked on another map. Without the locator, its
+    /// city and address are resolved by the map of the location step.
+    func setPlace(_ coordinate: Coordinate, locator: Locator?) {
+        updateCoordinate(coordinate)
+        isDifferentLocation = true
+        
+        if let locator {
+            updateLocator(with: locator.copy())
+            /// Only that map turns it off, and it may never be shown
+            isLoadingAddress = false
+        } else {
+            self.locator = Locator()
+        }
     }
     
     /// Set report for modifying state

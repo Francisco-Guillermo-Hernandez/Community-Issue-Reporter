@@ -71,4 +71,28 @@ final class Locator: Identifiable, Codable {
         self.countryCode = countryCode.rawValue
     }
 
+    /// The maps clear the city of the locator they are given while they move, so whoever
+    /// needs to keep its own has to hand over a copy.
+    func copy() -> Locator {
+        Locator(
+            countryCode: countryCode,
+            firstLevel: firstLevel,
+            secondLevel: secondLevel,
+            thirdLevel: thirdLevel,
+            groupingId: groupingId,
+            cityId: cityId,
+            groupingName: groupingName,
+            groupingNameCode: groupingNameCode,
+            lat: lat,
+            lng: lng,
+            geoCode: geoCode,
+            zipCode: zipCode,
+            isCapitalCityRaw: isCapitalCityRaw,
+            isDepartmentalCapitalRaw: isDepartmentalCapitalRaw,
+            cityNameSortKey: cityNameSortKey,
+            legalGroupName: legalGroupName,
+            address: address
+        )
+    }
+
 }

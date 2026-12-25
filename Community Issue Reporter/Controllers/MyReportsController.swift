@@ -87,6 +87,7 @@ final class MyReportsController {
         withAnimation {
             reports.removeAll { $0.id == id }
         }
+        MapExplorerController.shared.removeRecent(id)
         reportToDelete = nil
     }
     

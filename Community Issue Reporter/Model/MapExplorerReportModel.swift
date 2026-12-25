@@ -61,6 +61,52 @@ extension CLLocationCoordinate2D: @retroactive Equatable {
     }
 }
 
+extension MapExplorerReport {
+    /// A report sent from this device, to show it on the map before the backend lists it.
+    init(_ report: Report, id: String, cityId: String, shareUrl: String = "") {
+        let now = Int64(Date().timeIntervalSince1970 * miliSeconds)
+        let userName = UserRepository.shared.getUsername()
+        self.init(
+            id: id,
+            lat: report.coordinate.lat,
+            lng: report.coordinate.lng,
+            address: report.address,
+            title: report.title,
+            description: report.description,
+            severityId: report.severityId,
+            statusId: report.statusId,
+            issueTypeId: report.issueTypeId,
+            matterToSolveId: report.matterToSolveId,
+            reportedAtRaw: nil,
+            cellIndex: report.cellIndex,
+            createdAtRaw: now,
+            updatedAtRaw: now,
+            reportedBy: nil,
+            userName: userName,
+            cityId: cityId,
+            petitionId: nil,
+            shareUrl: shareUrl,
+            attachments: report.attachments.map { attachment in
+                PreviewAttachment(
+                    id: attachment.key,
+                    type: attachment.type,
+                    createdAtRaw: now,
+                    updatedAtRaw: nil,
+                    uploaderUserName: userName,
+                    validatedBy: nil,
+                    state: .pending,
+                    fileName: attachment.fileName,
+                    reportContainer: attachment.reportContainer
+                )
+            },
+            assignedTo: nil,
+            institutionId: nil,
+            reportContainer: report.reportContainer ?? "",
+            profileId: KeychainService.getToken(.profileId)
+        )
+    }
+}
+
 /// Extension to read the properties
 extension MapExplorerReport {
     var issueType: IssueTypes {

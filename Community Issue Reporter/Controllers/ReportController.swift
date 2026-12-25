@@ -83,6 +83,11 @@ class ReportController {
         model.syncReportContainer()
         model.applyContravention()
         
+        /// Quick reports set their own mode: anything else comes from the full form.
+        if model.report.creationMode == nil {
+            model.report.creationMode = .full
+        }
+        
         let result = try await ReportRepository.shared.create(using: model)
         model.report.id = result
         self.reportId = result
@@ -114,14 +119,14 @@ class ReportController {
         
     }
     
-    func modify(using model: ReportDataModel, with attachments: [PhotoUploadTracker]) async {
+    /// Returns whether the changes were saved.
+    func modify(using model: ReportDataModel, with attachments: [PhotoUploadTracker]) async -> Bool {
         do {
-            guard let id = model.report.id else { return }
+            guard let id = model.report.id else { throw ReportError.noIdentifier }
             self.reportId = id
             
-            guard let url = model.report.shareUrl else { return }
-            
-            shareableLink = url
+            /// Without a link there is nothing to share, but the report can be modified.
+            shareableLink = model.report.shareUrl ?? ""
             
             model.applyContravention()
             
@@ -132,8 +137,10 @@ class ReportController {
             if result == .updated {
                 _ = try await submitGroupedAttachments(with: attachments, using: model)
             }
+            return true
         } catch {
             showAlert(message: error.localizedDescription)
+            return false
         }
     }
     
@@ -145,14 +152,16 @@ class ReportController {
             
             if model.report.reportState == .modifying {
                
-                /// Updating elements
-                await modify(using: model, with: attachments)
-                
-                /// remove elements
-                model.removeAttachments()
-                
-                /// Closure
-                onComplete()
+                /// Updating elements. If it fails the wizard stays where it is, to try again.
+                if await modify(using: model, with: attachments) {
+                    MapExplorerController.shared.updateRecent(recentReport(from: model))
+                    
+                    /// remove elements
+                    model.removeAttachments()
+                    
+                    /// Closure
+                    onComplete()
+                }
                
             } else {
                 
@@ -186,6 +195,8 @@ class ReportController {
                         }
                     }
                     
+                    MapExplorerController.shared.showRecent(recentReport(from: model))
+                    
                     /// remove elements
                     model.removeAttachments()
                     
@@ -217,18 +228,29 @@ class ReportController {
      }
      
     
+    /// The report that was just sent, for the map: the backend doesn't list it until it is
+    /// validated.
+    private func recentReport(from model: ReportDataModel) -> MapExplorerReport {
+        MapExplorerReport(
+            model.report,
+            id: reportId,
+            cityId: model.locator.cityId,
+            shareUrl: shareableLink
+        )
+    }
+    
     private func showAlert(message: String) {
         presentAlert = true
         alertMessage = message
     }
 
         
-    /// Puts the wizard back on its first step and forgets the previous report.
+    /// Puts the wizard back on the step it starts with and forgets the previous report.
     ///
     /// The controller lives in the wizard's `@State`, which SwiftUI keeps when the
     /// same NavigationLink is opened again; without this, reopening the wizard after
     /// a submission showed the confirmation step with the previous report's code.
-    func reset() {
+    func reset(to step: ReportStep = .location) {
         reportId = ""
         shareableLink = ""
         isLoading = false
@@ -236,7 +258,7 @@ class ReportController {
         alertMessage = ""
         presentSessionError = false
         groupingResult = nil
-        currentStep = .location
+        currentStep = step
     }
 
     func configureSteps(for issueType: IssueTypes) {

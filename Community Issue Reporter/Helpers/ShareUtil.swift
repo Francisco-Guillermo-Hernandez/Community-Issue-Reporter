@@ -13,14 +13,20 @@ func shareFromClosure(item: URL?) {
            return
        }
        
+       /// Only the controller on top can present, and there may be a sheet open
+       var presenter = rootViewController
+       while let presented = presenter.presentedViewController, !presented.isBeingDismissed {
+           presenter = presented
+       }
+       
        let activityVC = UIActivityViewController(activityItems: [item as Any], applicationActivities: nil)
        
        // Needed for iPad compatibility to prevent crashing
        if let popoverController = activityVC.popoverPresentationController {
-           popoverController.sourceView = rootViewController.view
-           popoverController.sourceRect = CGRect(x: rootViewController.view.bounds.midX, y: rootViewController.view.bounds.midY, width: 0, height: 0)
+           popoverController.sourceView = presenter.view
+           popoverController.sourceRect = CGRect(x: presenter.view.bounds.midX, y: presenter.view.bounds.midY, width: 0, height: 0)
            popoverController.permittedArrowDirections = []
        }
        
-       rootViewController.present(activityVC, animated: true)
+       presenter.present(activityVC, animated: true)
    }
